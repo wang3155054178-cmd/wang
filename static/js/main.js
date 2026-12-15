@@ -15,6 +15,33 @@ function postJSON(url, data = {}) {
   }).then(r => r.json());
 }
 
+// Заменить системную кнопку выбора файла на русскую подпись
+function setupFileUploads() {
+  document.querySelectorAll('input[type=file]').forEach(input => {
+    if (input.closest('.file-upload-wrap')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'file-upload-wrap';
+    input.parentNode.insertBefore(wrap, input);
+    wrap.appendChild(input);
+
+    const button = document.createElement('span');
+    button.className = 'file-upload-button';
+    button.textContent = 'Выбрать файл';
+    wrap.appendChild(button);
+
+    const name = document.createElement('span');
+    name.className = 'file-upload-name';
+    name.dataset.fileName = '';
+    name.textContent = input.files && input.files.length ? input.files[0].name : 'Файл не выбран';
+    wrap.appendChild(name);
+  });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupFileUploads);
+} else {
+  setupFileUploads();
+}
+
 document.addEventListener('click', e => {
   // Нравиться
   const likeBtn = e.target.closest('[data-like-url]');
@@ -46,7 +73,7 @@ document.addEventListener('click', e => {
   }
 });
 
-// Галочки списка покупок
+// Галочки списка покупок и имя выбранного файла
 document.addEventListener('change', e => {
   const box = e.target.closest('[data-toggle-url]');
   if (box) {
@@ -54,6 +81,13 @@ document.addEventListener('change', e => {
       method: 'POST',
       headers: { 'X-CSRFToken': getCookie('csrftoken') },
     }).then(() => box.closest('.shop-item').classList.toggle('bought', box.checked));
+  }
+  if (e.target instanceof HTMLInputElement && e.target.type === 'file') {
+    const wrap = e.target.closest('.file-upload-wrap');
+    const name = wrap && wrap.querySelector('.file-upload-name');
+    if (name) {
+      name.textContent = e.target.files.length ? e.target.files[0].name : 'Файл не выбран';
+    }
   }
 });
 

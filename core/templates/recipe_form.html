@@ -11,16 +11,16 @@
     <div><label>Категория</label>{{ form.category }} {{ form.category.errors }}</div>
   </div>
   <label>Введение</label>{{ form.description }} {{ form.description.errors }}
-  <div class="form-row">
-    <div><label>Затраченное время (минуты)</label>{{ form.cook_time }} {{ form.cook_time.errors }}</div>
-    <div><label>трудность</label>{{ form.difficulty }} {{ form.difficulty.errors }}</div>
-    <div><label>Стандартный размер порции (на человека)</label>{{ form.servings }} {{ form.servings.errors }}</div>
-    <div><label>Тепло (kcal)</label>{{ form.calories }} {{ form.calories.errors }}</div>
+  <div class="form-row form-row-4">
+    <div><label>Время приготовления (мин)</label>{{ form.cook_time }} {{ form.cook_time.errors }}</div>
+    <div><label>Сложность</label>{{ form.difficulty }} {{ form.difficulty.errors }}</div>
+    <div><label>Порции (на человека)</label>{{ form.servings }} {{ form.servings.errors }}</div>
+    <div><label>Калорийность (ккал)</label>{{ form.calories }} {{ form.calories.errors }}</div>
   </div>
   <div class="form-row">
-    <div><label>обложка</label>{{ form.cover }} {{ form.cover.errors }}</div>
+    <div><label>Обложка</label>{{ form.cover }} {{ form.cover.errors }}</div>
     <div style="flex:2"><label>Теги (несколько через запятую)</label>
-      <input type="text" name="tags" value="{{ tags_raw }}" placeholder="нравиться:Быстрые блюда,низкая калорийность,вегетарианская диета">
+      <input type="text" name="tags" value="{{ tags_raw }}" placeholder="Например: Быстрые блюда, низкая калорийность">
     </div>
   </div>
   <label>Советы</label>{{ form.tips }} {{ form.tips.errors }}

@@ -302,7 +302,59 @@ label { display: block; font-weight: 600; font-size: 13px; color: var(--ink-2); 
 .field-error { color: var(--danger); font-size: 12.5px; }
 .hint { color: var(--ink-3); font-size: 12.5px; }
 .form-row { display: flex; gap: 14px; flex-wrap: wrap; }
-.form-row > div { flex: 1; min-width: 140px; }
+.form-row > div { flex: 1 1 220px; min-width: 220px; }
+.form-row-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.form-row-4 > div { min-width: 0; }
+@media (min-width: 1400px) {
+  .form-row-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Файловый ввод: русская подпись вместо системной кнопки браузера */
+.file-upload-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  min-height: 42px;
+}
+.file-upload-wrap input[type=file] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.file-upload-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 10px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+.file-upload-wrap:hover .file-upload-button { border-color: var(--line-strong); }
+.file-upload-wrap:focus-within .file-upload-button {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+.file-upload-name {
+  min-width: 0;
+  max-width: 260px;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .checkline { display: flex; align-items: center; gap: 9px; font-weight: 600; margin-top: 16px; color: var(--ink); }
 .checkline input { width: auto; accent-color: var(--brand); }
 input[type=checkbox], input[type=radio] { accent-color: var(--brand); }
