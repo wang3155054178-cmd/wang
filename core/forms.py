@@ -161,7 +161,7 @@ class DayPhotoForm(forms.ModelForm):
         fields = ('date', 'photo', 'note', 'recipe')
         widgets = {
             'date': forms.DateInput(attrs={'type': 'date'}),
-            'note': forms.TextInput(attrs={'placeholder': 'Например:Воскресный домашний ужин'}),
+            'note': forms.TextInput(attrs={'placeholder': 'Заметка (необязательно)'}),
         }
         labels = {
             'date': 'дата', 'photo': 'Фотографии блюд', 'note': 'Подпись к фотографии', 'recipe': 'Сопутствующие рецепты (необязательно)',

@@ -7,11 +7,11 @@
   <h1>📅 календарь еды</h1>
   <div class="head-tools">
     <a class="btn btn-ghost" href="?date={{ prev_period }}">‹ в прошлом месяце</a>
-    <span class="cal-month-label">{{ anchor|date:'YГод n Месяц' }}</span>
+    <span class="cal-month-label">{{ month_label }}</span>
     <a class="btn btn-ghost" href="?date={{ next_period }}">в следующем месяце ›</a>
   </div>
 </div>
-<p class="page-sub">Всего в этом месяце {{ month_meals }} План питания · Нажмите на дату, чтобы просмотреть меню на этот день</p>
+<p class="page-sub">Всего в этом месяце: {{ month_meals }} планов питания. Нажмите на дату, чтобы посмотреть меню на этот день.</p>
 
 {# ===== Календарь + подробная информация рядом ===== #}
 <div class="cal-layout">
@@ -19,7 +19,7 @@
 {# ===== Сетка фотографий ежемесячного календаря (см. рисунок 2) ===== #}
 <div class="photo-cal">
   <div class="pc-weekdays">
-    {% for w in 'Один, два, три, четыре, пять и шесть дней' %}<span>неделя{{ w }}</span>{% endfor %}
+    {% for w in weekday_names %}<span>{{ w }}</span>{% endfor %}
   </div>
   <div class="pc-grid">
     {% for d in days %}
@@ -46,8 +46,8 @@
 {% all_dishes_of_day selected_plans as dishes_on_table %}
 <div class="day-detail">
   <div class="dd-head">
-    <h2>{{ selected_date|date:'nМесяцj день' }}
-      <small>неделя{% for w in 'Один, два, три, четыре, пять и шесть дней' %}{% if forloop.counter0 == selected_date.weekday %}{{ w }}{% endif %}{% endfor %}</small>
+    <h2>{{ selected_label }}
+      <small>{{ selected_weekday }}</small>
     </h2>
     <div class="dd-actions">
       <details class="meal-add">
@@ -74,7 +74,7 @@
       <div class="photo-tile">
         <img src="{{ ph.photo.url }}" alt="{{ ph.note|default:'Фотографии блюд дня' }}" loading="lazy">
         <div class="photo-tile-meta">
-          <span>{{ ph.note|default:ph.date|date:'mМесяцd день' }}</span>
+          <span>{{ ph.note|default:ph.date|date:'d.m.Y' }}</span>
           <form method="post" class="photo-del-form">
             {% csrf_token %}
             <input type="hidden" name="anchor" value="{{ anchor|date:'Y-m-d' }}">
@@ -87,7 +87,7 @@
       {% endfor %}
     </div>
     {% else %}
-    <div class="photo-empty">Фото у меня пока нет, поэтому выложу фото сегодняшнего блюда. ↓</div>
+    <div class="photo-empty">Фотографий пока нет. Загрузите фото блюда на этот день. ↓</div>
     {% endif %}
 
     <form method="post" enctype="multipart/form-data" class="photo-upload">
@@ -119,7 +119,7 @@
         </span>
         <b>{{ p.meal_type }}</b>
         {% if p.meal_time %}<span class="dd-time">{{ p.meal_time|time:'H:i' }}</span>{% endif %}
-        <a class="dd-link" href="{% url 'plan_detail' p.pk %}">Исправлять →</a>
+        <a class="dd-link" href="{% url 'plan_detail' p.pk %}">Изменить →</a>
       </div>
       <div class="dd-dishes">
         {% for item in p.items.all %}

@@ -14,6 +14,14 @@ from core.models import DayPhoto, Inventory, Plan, PlanItem, Recipe
 PlanItemFormSet = dj_forms.modelformset_factory(
     PlanItem, form=PlanItemForm, extra=5, can_delete=False)
 
+WEEKDAYS_SHORT = ('Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс')
+WEEKDAYS_FULL = ('Понедельник', 'Вторник', 'Среда', 'Четверг',
+                 'Пятница', 'Суббота', 'Воскресенье')
+MONTHS = ('', 'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+          'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря')
+MONTHS_NOMINATIVE = ('', 'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+                     'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь')
+
 
 @login_required
 def calendar_view(request):
@@ -178,8 +186,13 @@ def calendar_view(request):
         'prev_period': prev_month.isoformat(),
         'next_period': next_month.isoformat(),
         'anchor': anchor,
+        'month_label': f'{MONTHS_NOMINATIVE[anchor.month]} {anchor.year}',
         'month_meals': month_meals,
         'selected_date': selected_date,
+        'selected_label': (f'{selected_date.day} {MONTHS[selected_date.month]} '
+                           f'{selected_date.year}'),
+        'selected_weekday': WEEKDAYS_FULL[selected_date.weekday()],
+        'weekday_names': WEEKDAYS_SHORT,
         'explicit_pick': explicit_pick,
         'selected_plans': selected_plans,
         'selected_day_photos': selected_day_photos,

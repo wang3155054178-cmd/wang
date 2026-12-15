@@ -18,7 +18,7 @@ function postJSON(url, data = {}) {
 // Заменить системную кнопку выбора файла на русскую подпись
 function setupFileUploads() {
   document.querySelectorAll('input[type=file]').forEach(input => {
-    if (input.closest('.file-upload-wrap')) return;
+    if (input.closest('.file-upload-wrap') || input.closest('.photo-pick')) return;
     const wrap = document.createElement('div');
     wrap.className = 'file-upload-wrap';
     input.parentNode.insertBefore(wrap, input);
