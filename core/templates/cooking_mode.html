@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}режим приготовления{% endblock %}
+{% block body_class %}cooking{% endblock %}
+{% block content %}
+<a class="btn btn-ghost cook-exit" href="{% url 'plan_detail' plan.pk %}">✕ Выйти из режима приготовления</a>
+<div class="cook-wrap">
+  <h1 class="cook-title">🔥 режим приготовления</h1>
+  <p class="cook-sub">{{ plan.plan_date }} · {{ plan.meal_type }} · общий {{ dishes|length }} Блюдо · {{ plan.people_num }}доля человека</p>
+
+  {% for dish in dishes %}
+  <div class="cook-dish">
+    <h2>{{ dish.recipe.name }} <small class="cook-muted">（{{ dish.servings }}доля человека)</small></h2>
+    {% if dish.warnings %}
+      <div class="warnbox">⚠️ Содержит аллергены：{{ dish.warnings|join:'、' }}</div>
+    {% endif %}
+    <h3>🥕 Ингредиенты</h3>
+    <table class="ing-table">
+      {% for ing in dish.ingredients %}
+        <tr><td>{{ ing.name }}</td><td>{{ ing.quantity }}</td></tr>
+      {% endfor %}
+    </table>
+    <h3>👨‍🍳 шаг</h3>
+    {% for step in dish.steps %}
+      <div class="cook-step"><span class="no">{{ step.step_num }}</span>{{ step.instruction }}</div>
+    {% empty %}<p class="cook-muted">Для этого рецепта пока нет шагов</p>
+    {% endfor %}
+    {% if dish.recipe.tips %}<p class="cook-tips">💡 {{ dish.recipe.tips }}</p>{% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}{{ recipe.name }}{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="detail-hero">
+    <div class="detail-cover cover-{% cycle 'pink' 'yellow' 'blue' 'purple' %}">
+      {% if recipe.cover %}<img src="{{ recipe.cover.url }}" alt="">{% else %}🍲{% endif %}
+    </div>
+    <div class="detail-info">
+      <h1>{{ recipe.name }}</h1>
+      <p class="detail-desc">{{ recipe.description|default:'Профиля пока нет' }}</p>
+      <div class="meta-row" style="margin-bottom:10px">
+        <span class="pill">⏱ {{ recipe.cook_time }}минута</span>
+        <span class="pill">🎚 {{ recipe.difficulty }}</span>
+        <span class="pill">🍽 {{ recipe.servings }}доля человека</span>
+        {% if recipe.calories %}<span class="pill">🔥 {{ recipe.calories }} kcal</span>{% endif %}
+        <span class="pill">📅 {{ recipe.create_time|date:'Y-m-d' }}</span>
+        <span class="pill">👁 {{ recipe.view_count }}</span>
+      </div>
+      <div class="meta-row">
+        {% if recipe.is_public %}<span class="badge badge-public">общественный</span>
+        {% else %}<span class="badge badge-private">частный</span>{% endif %}
+        {% if recipe.category %}<span class="tag">{{ recipe.category.name }}</span>{% endif %}
+        {% for t in tag_names %}<span class="tag tag-act">{{ t }}</span>{% endfor %}
+      </div>
+      <div class="actions-row" style="margin-top:14px">
+        <a class="userchip" href="{% url 'user_page' recipe.user.pk %}">
+          {% if recipe.user.avatar %}<img class="avatar" src="{{ recipe.user.avatar.url }}">{% else %}<span class="avatar avatar-blank">👤</span>{% endif %}
+          {{ recipe.user.nickname|default:recipe.user.username }}
+        </a>
+      </div>
+
+      {% if warnings %}
+      <div class="warnbox">⚠️ Напоминание о предпочтениях в диете：Этот рецепт содержит ингредиенты, содержащие отмеченные вами аллергены: {{ warnings|join:'、' }}，Пожалуйста, обратите внимание!</div>
+      {% endif %}
+
+      <div class="actions-row">
+        {% if is_owner %}
+          <a class="btn btn-primary" href="{% url 'recipe_edit' recipe.pk %}">✏️ редактировать</a>
+          <a class="btn btn-danger" href="{% url 'recipe_delete' recipe.pk %}">🗑 удалить</a>
+        {% endif %}
+        {% if recipe.user != user %}
+          <button class="btn btn-like {% if liked %}on{% endif %}" data-like-url="{% url 'like_toggle' recipe.pk %}">
+            {% if liked %}❤️{% else %}🤍{% endif %} Нравиться <span class="count">{{ recipe.like_count }}</span>
+          </button>
+          <button class="btn btn-fav {% if favorited %}on{% endif %}" data-fav-url="{% url 'favorite_toggle' recipe.pk %}">
+            {% if favorited %}⭐{% else %}☆{% endif %} собирать <span class="count">{{ recipe.favorite_count }}</span>
+          </button>
+          <form method="post" action="{% url 'recipe_copy' recipe.pk %}" style="display:inline">
+            {% csrf_token %}
+            <button class="btn btn-ghost">📋 Скопируйте в мои рецепты</button>
+          </form>
+        {% endif %}
+        <a class="btn btn-ghost" href="{% url 'add_to_plan' recipe.pk %}">📅 Присоединяйтесь к программе</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-2 detail-lower">
+  <div class="card">
+    <h3 class="section-title">🥕 Ингредиенты</h3>
+    <table class="ing-table">
+      {% for ing in recipe.ingredients.all %}
+        <tr><td>{{ ing.name }}</td><td>{{ ing.quantity }}</td></tr>
+      {% empty %}<tr><td>Ингредиентов пока нет</td></tr>
+      {% endfor %}
+    </table>
+    {% if recipe.tips %}
+      <h3 class="section-title" style="margin-top:18px">💡 Советы</h3>
+      <p class="hint" style="margin:0;background:var(--yellow-soft);border-radius:14px;padding:12px 15px;color:var(--ink-2)">{{ recipe.tips }}</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3 class="section-title">👨‍🍳 Этапы производства</h3>
+    {% for step in recipe.steps.all %}
+      <div class="step">
+        <div class="step-no">{{ step.step_num }}</div>
+        <div class="step-body">
+          {{ step.instruction }}
+          {% if step.photo %}<img class="step-img" src="{{ step.photo.url }}">{% endif %}
+        </div>
+      </div>
+    {% empty %}<p class="hint">Еще нет шагов</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <h3 class="section-title">💬 Комментарий({{ comments|length }}）</h3>
+  <form method="post" action="{% url 'add_comment' recipe.pk %}">
+    {% csrf_token %}
+    {{ comment_form.content }}
+    {{ comment_form.content.errors }}
+    <button class="btn btn-primary" style="margin-top:10px">Оставить комментарий</button>
+  </form>
+  <div style="margin-top:14px">
+    {% for c in comments %}
+      <div class="comment">
+        {% if c.user.avatar %}<img class="avatar" src="{{ c.user.avatar.url }}">{% else %}<span class="avatar avatar-blank">👤</span>{% endif %}
+        <div class="comment-bubble">
+          <b>{{ c.user.nickname|default:c.user.username }}</b>
+          <span class="comment-meta">{{ c.create_time|date:'m-d H:i' }}</span>
+          <div>{{ c.content }}</div>
+        </div>
+        {% if c.user == user or is_owner %}
+          <form method="post" action="{% url 'comment_delete' c.pk %}">
+            {% csrf_token %}<button class="btn btn-sm btn-ghost">удалить</button>
+          </form>
+        {% endif %}
+      </div>
+    {% empty %}<p class="hint">Комментариев пока нет, пожалуйста, скажите что-нибудь.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

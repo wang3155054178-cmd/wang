@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Панель питания{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>🥗 Панель питания</h1>
+  <div class="head-tools"><a class="btn btn-ghost" href="{% url 'profile_edit' %}">Полный профиль питания</a></div>
+</div>
+
+{% if not profile_complete %}
+<div class="card" style="margin-bottom:18px;border-left:4px solid var(--brand)">
+  <h3 class="section-title">Сначала заполните свой профиль питания</h3>
+  <p style="color:var(--ink-2);margin:6px 0 0">После ввода даты вашего рождения, роста, веса, уровня активности и целей в области питания система может использовать формулу Mifflin-St Jeor для оценки вашего основного обмена (BMR) и ежедневного потребления (TDEE) и предоставления рекомендуемых калорий.</p>
+</div>
+{% endif %}
+
+<div class="stats" style="margin-bottom:18px">
+  <div class="stat"><b>{{ bmr|default:'—' }}</b><span>Базальный метаболизм BMR</span></div>
+  <div class="stat"><b>{{ tdee|default:'—' }}</b><span>Ежедневное потребление TDEE</span></div>
+  <div class="stat"><b>{{ target|default:'—' }}</b><span>Рекомендуемые калории kcal</span></div>
+  <div class="stat"><b>{{ consumed }}</b><span>План на сегодня kcal</span></div>
+</div>
+
+<div class="grid grid-2">
+  <div class="card">
+    <h3 class="section-title">Сегодняшний калорийный прогресс ({{ today }}）</h3>
+    {% if target %}
+      {% widthratio consumed target 100 as pct %}
+      <div class="progress" style="height:14px;border-radius:999px;background:var(--bg-soft);overflow:hidden;margin:14px 0">
+        <div style="width:{% if pct > 100 %}100{% else %}{{ pct }}{% endif %}%;height:100%;background:linear-gradient(90deg,var(--brand-soft),var(--brand));border-radius:999px"></div>
+      </div>
+      <p style="color:var(--ink-2);margin:0">
+        Согласованный <b>{{ consumed }}</b> / {{ target }} kcal
+        {% if remaining > 0 %}　Вы также можете принять ок. <b>{{ remaining }}</b> kcal{% else %}　Рекомендуемые значения превышены{% endif %}
+      </p>
+    {% else %}
+      <p style="color:var(--ink-2)">После завершения профиля питания отображается прогресс в калориях.</p>
+    {% endif %}
+  </div>
+  <div class="card">
+    <h3 class="section-title">личные цели</h3>
+    <p style="color:var(--ink-2);margin:8px 0">
+      {% if user.goal %}🎯 Цель：{{ user.get_goal_display }}{% else %}🎯 Цель：не установлено{% endif %}<br>
+      {% if user.activity_level %}🏃 Уровень активности：{{ user.get_activity_level_display }}{% else %}🏃 Уровень активности：не установлено{% endif %}<br>
+      {% if user.daily_calorie_target %}🔥 Пользовательское отопление：{{ user.daily_calorie_target }} kcal{% endif %}
+    </p>
+    <a class="btn btn-primary btn-sm" href="{% url 'profile_edit' %}">Изменить профиль питания</a>
+  </div>
+</div>
+
+<div class="card" style="margin-top:18px">
+  <h3 class="section-title">Рецепты размещены сегодня</h3>
+  {% if recipes %}
+  <div class="grid grid-3">
+    {% for r in recipes %}{% include '_recipe_card.html' with recipe=r %}{% endfor %}
+  </div>
+  {% else %}
+  <div class="empty"><div class="big">🍽️</div>На сегодня рецептов не запланировано, переходите<a href="{% url 'calendar' %}">календарь еды</a>Спланируйте еду.</div>
+  {% endif %}
+</div>
+{% endblock %}

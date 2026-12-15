@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}зарегистрироваться · Кулинарная книга{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <div style="text-align:center;margin-bottom:10px"><span class="logo-mark" style="display:inline-flex">🌱</span></div>
+  <h1 style="text-align:center">Зарегистрироваться</h1>
+  <p class="hint" style="text-align:center;margin-top:0">Начните свое кулинарное путешествие по записи</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for f in form %}
+      <label>{{ f.label }}</label>
+      {{ f }} {{ f.errors }}
+    {% endfor %}
+    <p class="hint">Пароль должен иметь длину не менее 8 символов и не может состоять из одних цифр.</p>
+    <button class="btn btn-primary btn-block" style="margin-top:14px">зарегистрироваться</button>
+  </form>
+  <p style="text-align:center;margin-top:16px" class="hint">У вас уже есть аккаунт?<a href="{% url 'login' %}" style="color:var(--brand-deep);font-weight:600">Перейти к входу</a></p>
+</div>
+{% endblock %}

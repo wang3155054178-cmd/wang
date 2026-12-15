@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Восстановить пароль{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <h1>Восстановить пароль</h1>
+  {% if step == 1 %}
+    <p class="hint" style="margin-top:0">Демо-среда не настраивает почтовый сервис：Введите имя пользователя + зарегистрированный адрес электронной почты. После подтверждения вашей личности вы можете напрямую установить новый пароль.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <label>имя пользователя</label>{{ form.username }} {{ form.username.errors }}
+      <label>Зарегистрировать электронную почту</label>{{ form.email }} {{ form.email.errors }}
+      <button class="btn btn-primary btn-block" style="margin-top:20px">Следующий шаг</button>
+    </form>
+  {% else %}
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      {% for f in form %}
+        <label>{{ f.label }}</label>{{ f }} {{ f.errors }}
+      {% endfor %}
+      <button class="btn btn-primary btn-block" style="margin-top:20px">Установить новый пароль</button>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}

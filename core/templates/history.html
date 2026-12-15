@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Просмотреть историю{% endblock %}
+{% block content %}
+<div class="page-head"><h1>🕘 Просмотреть историю</h1></div>
+{% if recipes %}
+<div class="grid grid-3">
+  {% for r in recipes %}{% include '_recipe_card.html' with recipe=r %}{% endfor %}
+</div>
+{% else %}
+<div class="empty"><div class="big">🕘</div>Истории посещений еще нет, перейдите в<a href="{% url 'discover' %}">Дискавери Плаза</a>Посмотрите.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Присоединяйтесь к программе{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <h1>📅 Присоединяйтесь к программе</h1>
+  <p>Пучок <b>「{{ recipe.name }}」</b> Организовать определенное питание：</p>
+
+  {% if warnings %}
+  <div class="warnbox">⚠️ Уведомление：Этот рецепт содержит отмеченные вами аллергены— {{ warnings|join:'、' }}</div>
+  {% endif %}
+
+  {% if plans %}
+  <form method="post">
+    {% csrf_token %}
+    <label>Выберите план (дата + тип питания)</label>
+    <select name="plan_id">
+      {% for p in plans %}
+        <option value="{{ p.pk }}">{{ p.plan_date }} {{ p.meal_type }}（{{ p.status }}，{{ p.items.count }}блюдо)</option>
+      {% endfor %}
+    </select>
+    <label>На сколько человек рассчитано это блюдо?</label>
+    <input type="number" name="servings" value="2" min="1" max="20">
+    <button class="btn btn-primary btn-block" style="margin-top:18px">Присоединяйтесь к программе</button>
+  </form>
+  <p class="hint" style="margin-top:14px">
+    У вас еще нет плана?<a href="{% url 'plan_create' %}" style="color:var(--brand-deep);font-weight:600">Создать новый</a>
+  </p>
+  {% else %}
+  <p>У вас еще нет плана приготовления, продолжайте<a href="{% url 'plan_create' %}" style="color:var(--brand-deep);font-weight:600">Создать новый план</a>Бар.</p>
+  {% endif %}
+  <p><a class="btn btn-ghost btn-block" href="{% url 'recipe_detail' recipe.pk %}">Вернуться к рецептам</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Удалить план{% endblock %}
+{% block content %}
+<div class="card form-card" style="text-align:center">
+  <h1>🗑 Подтвердить план удаления</h1>
+  <p>Подтвердить удаление <b>{{ plan.plan_date }} {{ plan.meal_type }}</b> план?</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger">Подтвердить удаление</button>
+    <a class="btn btn-ghost" href="{% url 'plan_detail' plan.pk %}">Отмена</a>
+  </form>
+</div>
+{% endblock %}

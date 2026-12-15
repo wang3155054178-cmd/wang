@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Персональный центр{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>👤 Персональный центр</h1>
+  <div class="head-tools">
+    <a class="btn btn-ghost" href="{% url 'password_change' %}">Изменить пароль</a>
+    <a class="btn btn-primary" href="{% url 'profile_edit' %}">Редактировать профиль</a>
+  </div>
+</div>
+
+<div class="card profile-card">
+  {% if user.avatar %}<img class="avatar avatar-lg" src="{{ user.avatar.url }}">{% else %}<span class="avatar avatar-lg avatar-blank">👤</span>{% endif %}
+  <div class="grow">
+    <h2 style="margin:0 0 4px">{{ user.nickname|default:user.username }}</h2>
+    <p style="margin:0 0 4px;color:var(--ink-2)">{{ user.bio|default:'Профиля пока нет' }}</p>
+    <p style="margin:0;font-size:13px;color:var(--ink-3)">
+      {% if user.preferences %}🥢 диетические предпочтения：{{ user.preferences }}{% endif %}
+      {% if user.allergens %} · ⚠️ аллергены：{{ user.allergens }}{% endif %}
+    </p>
+  </div>
+</div>
+
+<div class="stats">
+  <a class="stat" href="{% url 'kitchen' %}"><b>{{ recipes_count }}</b><span>мои рецепты</span></a>
+  <a class="stat" href="{% url 'kitchen' %}"><b>{{ public_count }}</b><span>Публичный рецепт</span></a>
+  <a class="stat" href="{% url 'calendar' %}"><b>{{ plans_count }}</b><span>план приготовления</span></a>
+  <a class="stat" href="{% url 'favorites' %}"><b>{{ favorites_count }}</b><span>собирать</span></a>
+  <a class="stat" href="?tab=following"><b>{{ following_count }}</b><span>сосредоточиться на</span></a>
+  <a class="stat" href="?tab=followers"><b>{{ followers_count }}</b><span>вентилятор</span></a>
+</div>
+
+<div class="quick-links profile-quick-links" style="margin-bottom:20px">
+  <a class="qlink" href="{% url 'inventory' %}"><span class="ico">🧺</span>Ингредиенты</a>
+  <a class="qlink" href="{% url 'shopping' %}"><span class="ico">🛒</span>список покупок</a>
+  <a class="qlink" href="{% url 'categories' %}"><span class="ico">📂</span>Управление классификацией</a>
+  <a class="qlink" href="{% url 'nutrition' %}"><span class="ico">🥗</span>Панель питания</a>
+  <a class="qlink" href="{% url 'history' %}"><span class="ico">🕘</span>Просмотреть историю</a>
+</div>
+
+{% if follow_users %}
+<div class="card">
+  <h3 class="section-title">{% if tab == 'followers' %}мои фанаты{% else %}На что я обращаю внимание{% endif %}</h3>
+  <div class="grid grid-4">
+    {% for u in follow_users %}
+      <a class="qlink" href="{% url 'user_page' u.pk %}">
+        {% if u.avatar %}<img class="avatar" src="{{ u.avatar.url }}">{% else %}<span class="avatar avatar-blank">👤</span>{% endif %}
+        <b>{{ u.nickname|default:u.username }}</b>
+      </a>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% load kitchen_extras %}
+{% block title %}календарь еды{% endblock %}
+{% block body_class %}cal-full{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>📅 календарь еды</h1>
+  <div class="head-tools">
+    <a class="btn btn-ghost" href="?date={{ prev_period }}">‹ в прошлом месяце</a>
+    <span class="cal-month-label">{{ anchor|date:'YГод n Месяц' }}</span>
+    <a class="btn btn-ghost" href="?date={{ next_period }}">в следующем месяце ›</a>
+  </div>
+</div>
+<p class="page-sub">Всего в этом месяце {{ month_meals }} План питания · Нажмите на дату, чтобы просмотреть меню на этот день</p>
+
+{# ===== Календарь + подробная информация рядом ===== #}
+<div class="cal-layout">
+
+{# ===== Сетка фотографий ежемесячного календаря (см. рисунок 2) ===== #}
+<div class="photo-cal">
+  <div class="pc-weekdays">
+    {% for w in 'Один, два, три, четыре, пять и шесть дней' %}<span>неделя{{ w }}</span>{% endfor %}
+  </div>
+  <div class="pc-grid">
+    {% for d in days %}
+    {% if d.month == anchor.month %}
+    {% with dp=day_preview|get_item:d %}
+    <a class="pc-cell {% if explicit_pick and d == selected_date %}active{% endif %} {% if not dp.cover_url %}pc-blank{% endif %}"
+       href="?date={{ anchor|date:'Y-m-d' }}&day={{ d|date:'Y-m-d' }}"
+       title="{% if dp.real %}Доступно в этот день {{ dp.total }} Блюда/Фото{% elif dp.cover_url %}Иметь планы на день{% else %}Нажмите, чтобы спланировать день{% endif %}">
+      {% if dp.cover_url %}<img class="pc-cover" src="{{ dp.cover_url }}" alt="" loading="lazy">{% endif %}
+      <span class="pc-date">{{ d.day }}</span>
+      {% if dp.real and dp.total > 1 %}<span class="pc-badge" title="в тот день {{ dp.total }} блюдо">🍽{{ dp.total }}</span>{% endif %}
+    </a>
+    {% endwith %}
+    {% else %}
+    <span class="pc-cell pc-empty"></span>
+    {% endif %}
+    {% endfor %}
+  </div>
+</div>
+
+{# ===== День отбора：Вращающийся круглый стол (отображаются все блюда дня) ===== #}
+{% if selected_date %}
+{% comment %}Собрать все блюда дня (для размещения за круглым столом){% endcomment %}
+{% all_dishes_of_day selected_plans as dishes_on_table %}
+<div class="day-detail">
+  <div class="dd-head">
+    <h2>{{ selected_date|date:'nМесяцj день' }}
+      <small>неделя{% for w in 'Один, два, три, четыре, пять и шесть дней' %}{% if forloop.counter0 == selected_date.weekday %}{{ w }}{% endif %}{% endfor %}</small>
+    </h2>
+    <div class="dd-actions">
+      <details class="meal-add">
+        <summary class="btn btn-primary btn-sm">＋ Добавить тип питания ▾</summary>
+        <div class="meal-add-menu">
+          <a href="{% url 'plan_create' %}?date={{ selected_date|date:'Y-m-d' }}&amp;meal=завтрак">🌅 завтрак</a>
+          <a href="{% url 'plan_create' %}?date={{ selected_date|date:'Y-m-d' }}&amp;meal=Обед">☀️ Обед</a>
+          <a href="{% url 'plan_create' %}?date={{ selected_date|date:'Y-m-d' }}&amp;meal=ужин">🌙 ужин</a>
+          <a href="{% url 'plan_create' %}?date={{ selected_date|date:'Y-m-d' }}&amp;meal=Дополнительное питание">🍪 Дополнительное питание</a>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  {# ===== Фотостена дня：Реальные фотографии блюд размещены ===== #}
+  <div class="dd-photo-wall">
+    <div class="dd-wall-head">
+      <span>📷 Изображение блюд дня</span>
+      <small>{{ selected_day_photos|length }} фото</small>
+    </div>
+    {% if selected_day_photos %}
+    <div class="photo-mosaic">
+      {% for ph in selected_day_photos %}
+      <div class="photo-tile">
+        <img src="{{ ph.photo.url }}" alt="{{ ph.note|default:'Фотографии блюд дня' }}" loading="lazy">
+        <div class="photo-tile-meta">
+          <span>{{ ph.note|default:ph.date|date:'mМесяцd день' }}</span>
+          <form method="post" class="photo-del-form">
+            {% csrf_token %}
+            <input type="hidden" name="anchor" value="{{ anchor|date:'Y-m-d' }}">
+            <input type="hidden" name="photo_date" value="{{ selected_date|date:'Y-m-d' }}">
+            <input type="hidden" name="delete_photo_id" value="{{ ph.id }}">
+            <button type="submit" title="Удалить фото">×</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="photo-empty">Фото у меня пока нет, поэтому выложу фото сегодняшнего блюда. ↓</div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" class="photo-upload">
+      {% csrf_token %}
+      <input type="hidden" name="anchor" value="{{ anchor|date:'Y-m-d' }}">
+      <input type="hidden" name="photo_date" value="{{ selected_date|date:'Y-m-d' }}">
+      {{ photo_form.date.as_hidden }}
+      <div class="photo-upload-row">
+        <label class="photo-pick">
+          <span>📎 Выберите изображение</span>
+          {{ photo_form.photo }}
+        </label>
+        {{ photo_form.note }}
+        <button class="btn btn-primary btn-sm" type="submit">Опубликовать в календаре</button>
+      </div>
+      {{ photo_form.photo.errors }}
+      {{ photo_form.note.errors }}
+    </form>
+  </div>
+
+  {% if dishes_on_table %}
+  {# Группировка по типам блюд (компактная, в виде легенды/деталей) #}
+  <div class="dd-meals">
+    {% for p in selected_plans %}
+    <div class="dd-meal">
+      <div class="dd-meal-bar">
+        <span class="dd-meal-ico">
+          {% if p.meal_type == 'завтрак' %}🌅{% elif p.meal_type == 'Обед' %}☀️{% elif p.meal_type == 'ужин' %}🌙{% else %}🍪{% endif %}
+        </span>
+        <b>{{ p.meal_type }}</b>
+        {% if p.meal_time %}<span class="dd-time">{{ p.meal_time|time:'H:i' }}</span>{% endif %}
+        <a class="dd-link" href="{% url 'plan_detail' p.pk %}">Исправлять →</a>
+      </div>
+      <div class="dd-dishes">
+        {% for item in p.items.all %}
+        <a class="dd-dish" href="{% url 'recipe_detail' item.recipe.pk %}">
+          <span class="dd-cover">
+            {% if item.recipe.cover %}<img src="{{ item.recipe.cover.url }}" alt="" loading="lazy">{% else %}<span>🍽️</span>{% endif %}
+          </span>
+          <span class="dd-name">{{ item.recipe.name }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty">
+    <div class="big">🍽️</div>
+    <p>Плана питания на день пока нет</p>
+    <details class="meal-add">
+      <summary class="btn btn-primary">＋ Добавить тип питания ▾</summary>
+      <div class="meal-add-menu">
+        <a href="{% url 'plan_create' %}?date={{ selected_date|date:'Y-m-d' }}&amp;meal=завтрак">🌅 завтрак</a>
+        <a href="{% url 'plan_create' %}?date={{ selected_date|date:'Y-m-d' }}&amp;meal=Обед">☀️ Обед</a>
+        <a href="{% url 'plan_create' %}?date={{ selected_date|date:'Y-m-d' }}&amp;meal=ужин">🌙 ужин</a>
+        <a href="{% url 'plan_create' %}?date={{ selected_date|date:'Y-m-d' }}&amp;meal=Дополнительное питание">🍪 Дополнительное питание</a>
+      </div>
+    </details>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+</div>
+{% endblock %}

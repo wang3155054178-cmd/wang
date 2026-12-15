@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Ингредиенты{% endblock %}
+{% block content %}
+<div class="page-head"><h1>🧺 Ингредиенты</h1></div>
+
+<div class="stats">
+  <a href="{% url 'inventory' %}?filter=all"   class="stat {% if active_filter == 'all' %}stat-active{% endif %}"><b>{{ total_count }}</b><span>Инвентарные ингредиенты</span></a>
+  <a href="{% url 'inventory' %}?filter=fresh" class="stat {% if active_filter == 'fresh' %}stat-active{% endif %}"><b>{{ fresh_count }}</b><span>Сохранение свежести</span></a>
+  <a href="{% url 'inventory' %}?filter=today" class="stat {% if active_filter == 'today' %}stat-active{% endif %}"><b>{{ today_count }}</b><span>Срок действия истекает сегодня</span></a>
+  <a href="{% url 'inventory' %}?filter=expired" class="stat {% if active_filter == 'expired' %}stat-active{% endif %}"><b>{{ expired_count }}</b><span>Истекший</span></a>
+</div>
+{% if active_filter != 'all' %}<p class="stat-hint">Просмотр「{% if active_filter == 'fresh' %}Сохранение свежести{% elif active_filter == 'today' %}Срок действия истекает сегодня{% else %}Истекший{% endif %}」· <a href="{% url 'inventory' %}">Показать все</a></p>{% endif %}
+
+<div class="card inventory-card">
+  <h3 class="section-title">Введите существующие ингредиенты</h3>
+  <form method="post">
+    {% csrf_token %}
+    <div class="inventory-form-grid">
+      <div><label>Название ингредиента</label>{{ form.ingredient_name }} {{ form.ingredient_name.errors }}</div>
+      <div><label>количество</label>{{ form.quantity }} {{ form.quantity.errors }}</div>
+      <div><label>единица</label>{{ form.unit }} {{ form.unit.errors }}</div>
+      <div><label>Дата окончания срока</label>{{ form.expire_date }} {{ form.expire_date.errors }}</div>
+      <div class="inv-submit"><label>&nbsp;</label><button class="btn btn-primary">＋ Добавить в инвентарь</button></div>
+    </div>
+  </form>
+</div>
+
+{% if items %}
+<div class="card inventory-card">
+  <table class="inventory-table">
+    <thead><tr><th>Ингредиенты</th><th>количество</th><th>Дата окончания срока</th><th>действовать</th></tr></thead>
+    <tbody>
+    {% for it in items %}
+    <tr>
+      <td><b>{{ it.ingredient_name }}</b></td>
+      <td>{{ it.quantity }}{{ it.unit }}</td>
+      <td>
+        {% if it.expire_date %}
+          {% if it.expire_date < today %}<span class="badge badge-danger">Истекший</span>
+          {% elif it.expire_date == today %}<span class="badge badge-cook">Срок действия истекает сегодня</span>
+          {% else %}{{ it.expire_date }}{% endif %}
+        {% else %}—{% endif %}
+      </td>
+      <td>
+        <form method="post" style="display:inline">
+          {% csrf_token %}
+          <input type="hidden" name="delete_id" value="{{ it.id }}">
+          <button class="btn btn-sm btn-danger">удалить</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty"><div class="big">🧺</div>Инвентарь пуст. После ввода уже имеющихся ингредиентов дома вам будет предложено указать, чего не хватает при планировании.</div>
+{% endif %}
+{% endblock %}

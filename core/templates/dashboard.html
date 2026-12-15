@@ -1,0 +1,226 @@
+{% extends 'base.html' %}
+{% block title %}первая страница · Кулинарная книга{% endblock %}
+{% block content %}
+<div class="dash-layout">
+  <!-- ===================== средняя область основного контента ===================== -->
+  <div class="dash-main">
+    <div class="dash-head">
+      <div class="dash-hello">Hello, {{ user.nickname|default:user.username }} <span class="wave">👋</span></div>
+      <h1 class="dash-big">Что ты хочешь приготовить сегодня?</h1>
+      <div class="nation-chips">
+        <a class="nat-chip" href="{% url 'discover' %}?tag={{ 'Китайский стиль'|urlencode }}"><span class="flag">🇨🇳</span>Китайский стиль</a>
+        <a class="nat-chip" href="{% url 'discover' %}?tag={{ 'Японский стиль'|urlencode }}"><span class="flag">🇯🇵</span>Японский стиль</a>
+        <a class="nat-chip" href="{% url 'discover' %}?tag={{ 'Западная еда'|urlencode }}"><span class="flag">🇮🇹</span>итальянский</a>
+        <a class="nat-chip" href="{% url 'discover' %}?tag={{ 'выпечка'|urlencode }}"><span class="flag">🥐</span>выпечка</a>
+        <a class="nat-chip" href="{% url 'discover' %}?tag={{ 'низкая калорийность'|urlencode }}"><span class="flag">🥗</span>низкая калорийность</a>
+      </div>
+    </div>
+
+    <div class="dash-cols">
+      <div class="dash-col">
+        <div class="card">
+          <div class="bento-head">
+            <h3>🗓 План на эту неделю</h3>
+            <a class="more" href="{% url 'calendar' %}">просмотр месяца ›</a>
+          </div>
+          <div class="mini-cal-grid">
+            {% for d in week_days %}
+            <div class="mini-day {% if d.is_today %}today{% endif %}">
+              {{ d.weekday_char }}<b>{{ d.date|date:'d' }}</b>
+              <span class="dots">
+                {% for m in d.meals %}<span class="dot {% if m == 'завтрак' %}p{% elif m == 'Обед' %}y{% else %}b{% endif %}"></span>{% endfor %}
+              </span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="task-card">
+          <h3>Завершение на этой неделе</h3>
+          <div class="task-card-body">
+            <div class="ring-wrap">
+              <div class="ring" style="--p: {{ progress }}"><span class="ring-inner">{{ progress }}%<small>Завершенный</small></span></div>
+              <div class="ring-info"><b>{{ done }}/{{ total }}</b>На этой неделе {{ total }} Дейтон<br>Завершенный {{ done }} Дейтон</div>
+            </div>
+            <a class="btn btn-sm" href="{% url 'calendar' %}" style="background:rgba(255,255,255,.12);color:#fff;border:none">Посмотреть календарь</a>
+          </div>
+        </div>
+      </div>
+      <div class="dash-col">
+        <div class="step-tabs">
+          <a class="step-tab on" href="#today-meals" data-step-tab>1 Step · Организация трехразового питания</a>
+          <a class="step-tab" href="#today-actions" data-step-tab>2 Step · Сегодняшние операции</a>
+          <a class="step-tab" href="{% if cook_plan %}{% url 'cooking_mode' cook_plan.pk %}{% else %}{% url 'calendar' %}{% endif %}">3 Step · Начать готовить</a>
+        </div>
+        <div class="meal-cards" id="today-meals">
+          {% for m in meals_today %}
+          <div class="meal-card">
+            <span class="m-icon">{{ m.icon }}</span>
+            <b>{{ m.meal_type }}</b>
+            {% if m.dish %}
+              <span class="dish"><a href="{% url 'recipe_detail' m.dish.pk %}">{{ m.dish.name }}</a></span>
+              <a class="btn btn-sm btn-ghost" href="{% url 'plan_detail' m.plan.pk %}">Посмотреть план</a>
+            {% else %}
+              <span class="dish">Не запланировано</span>
+              <span class="empty-tip"><a href="{% url 'plan_create' %}">＋ устроить обед</a></span>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        <div class="card tl-card">
+          <svg class="tl-svg" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+            <path class="tl-curve" d="M0,86 C60,40 110,38 160,60 C210,82 250,30 320,26 C390,22 430,70 490,66 C540,63 570,40 600,34" />
+            <circle cx="160" cy="60" r="6" fill="var(--dark)"/>
+            <circle cx="320" cy="26" r="6" fill="var(--dark)"/>
+            <circle cx="490" cy="66" r="6" fill="var(--dark)"/>
+          </svg>
+          <div class="tl-nodes">
+            <div class="tl-node"><span class="tl-ico" style="background:var(--pink-soft)">🌅</span><b>8:00</b><span>завтрак</span></div>
+            <div class="tl-node"><span class="tl-ico" style="background:var(--yellow-soft)">☀️</span><b>12:30</b><span>Обед</span></div>
+            <div class="tl-node"><span class="tl-ico" style="background:var(--blue-soft)">🌙</span><b>18:30</b><span>ужин</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-cols3" id="today-actions">
+      <div class="card">
+        <div class="bento-head"><h3>🧑‍🍳 мои курсы</h3><a class="more" href="{% url 'kitchen' %}">все ›</a></div>
+        <ul class="course-list">
+          <li>
+            <span class="course-ico" style="background:var(--pink-soft)">👨‍🍳</span>
+            <div class="course-info"><b>мои рецепты</b><span>{{ stats.recipes }} Тао·Кухня</span></div>
+            <div class="course-ring" style="--p:{{ progress }}"><span>{{ progress }}%</span></div>
+          </li>
+          <li>
+            <span class="course-ico" style="background:var(--blue-soft)">🗓</span>
+            <div class="course-info"><b>план приготовления</b><span>{{ stats.plans }} Дейтон · Календарь</span></div>
+            <div class="course-ring" style="--p:{% widthratio stats.plans 12 100 %}"><span>{{ stats.plans }}</span></div>
+          </li>
+          <li>
+            <span class="course-ico" style="background:var(--yellow-soft)">🧺</span>
+            <div class="course-info"><b>Ингредиенты</b><span>{{ ingredient_count }} Вид · Сток</span></div>
+            <div class="course-ring" style="--p:{% widthratio ingredient_count 12 100 %}"><span>{{ ingredient_count }}</span></div>
+          </li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="bento-head"><h3>🧺 Ингредиенты</h3><a class="more" href="{% url 'inventory' %}">управлять ›</a></div>
+        <div class="ing-grid">
+          {% for it in ingredients %}
+          <a class="ing-dot" href="{% url 'inventory' %}" title="{{ it.ingredient_name }}{% if it.quantity %} · {{ it.quantity }}{{ it.unit }}{% endif %}">{{ it.ingredient_name|slice:':1' }}</a>
+          {% empty %}
+          <p class="hint" style="grid-column:1/-1;margin:0">Ингредиентов пока нет, нажмите на правый нижний угол ＋ добавить в</p>
+          {% endfor %}
+          <a class="ing-dot add" href="{% url 'inventory' %}" title="Добавить ингредиенты">＋</a>
+        </div>
+      </div>
+      <div class="card feature-card">
+        {% if feature_recipe %}
+        <h3 class="fc-title">{{ feature_recipe.name }}</h3>
+        <div class="fc-tags">
+          {% if feature_recipe.category %}<span class="chip">{{ feature_recipe.category.name }}</span>{% endif %}
+          <span class="chip">{{ feature_recipe.difficulty }}</span>
+          <span class="chip">⏱ {{ feature_recipe.cook_time }}минута</span>
+        </div>
+        <div class="fc-actions">
+          <a class="btn btn-primary" href="{% url 'recipe_detail' feature_recipe.pk %}">Explore</a>
+          <a class="btn btn-ghost" href="{% url 'discover' %}">Next ›</a>
+        </div>
+        {% else %}
+        <h3 class="fc-title">Рецепт еще не опубликован</h3>
+        <div class="fc-actions"><a class="btn btn-primary" href="{% url 'recipe_create' %}">＋ Выложить первое блюдо</a></div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== Панель рекомендаций справа ===================== -->
+  <aside class="dash-side">
+    <div class="rc-panel">
+      <a class="rc-hero" href="{% if feature_recipe %}{% url 'recipe_detail' feature_recipe.pk %}{% else %}{% url 'discover' %}{% endif %}">
+        {% if feature_recipe and feature_recipe.cover %}
+          <img src="{{ feature_recipe.cover.url }}" alt="{{ feature_recipe.name }}">
+        {% else %}
+          <span class="rc-hero-emoji">🍲</span>
+        {% endif %}
+        <span class="rc-hero-cap">
+          <b>{% if feature_recipe %}{{ feature_recipe.name }}{% else %}Подготовьте ингредиенты{% endif %}</b>
+          <span>{% if feature_recipe %}{{ feature_recipe.difficulty }} · {{ feature_recipe.cook_time }}минута{% else %}записать свое первое блюдо{% endif %}</span>
+        </span>
+      </a>
+
+      <div class="rc-stepper">
+        <span class="rc-lbl">количество копий</span>
+        <button type="button" class="rc-step-btn" data-step="-1" aria-label="уменьшать">−</button>
+        <b id="rc-amt">2</b>
+        <button type="button" class="rc-step-btn" data-step="1" aria-label="Увеличивать">＋</button>
+        <span class="rc-lbl">доля человека</span>
+        <span class="chip" style="margin-left:auto">EU</span>
+        <span class="chip" style="margin-left:4px">Mtr</span>
+      </div>
+
+      <div class="rc-chefs">
+        <div class="rc-chefs-info">
+          <span class="rc-chefs-ico">👨‍🍳</span>
+          <div><b>популярный шеф-повар</b><span>{{ chef_count }} активные авторы</span></div>
+        </div>
+        <div class="rc-avs">
+          {% for c in popular_chefs %}
+          <a class="rc-av" href="{% url 'user_page' c.pk %}" title="{{ c.nickname|default:c.username }}">
+            {% if c.avatar %}<img src="{{ c.avatar.url }}" alt="">{% else %}👤{% endif %}
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="rc-list">
+        {% for r in rec_list %}
+        <a class="rc-item {% cycle 'rc-g' 'rc-y' 'rc-p' 'rc-b' %}" href="{% url 'recipe_detail' r.pk %}">
+          <div class="rc-item-info">
+            <b>{{ r.name }}</b>
+            <span>⏱ {{ r.cook_time }} min · {{ r.difficulty }}</span>
+          </div>
+          <span class="rc-thumb">{% if r.cover %}<img src="{{ r.cover.url }}" alt="">{% else %}🍲{% endif %}</span>
+          <span class="rc-arrow">›</span>
+        </a>
+        {% empty %}
+        <p class="hint" style="margin:0">Публичных рецептов пока нет</p>
+        {% endfor %}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  // Увеличение или уменьшение количества копий：Нажмите +/-, чтобы обновить цифры и воспроизвести обратную связь.
+  var amt = document.getElementById('rc-amt');
+  if (amt) {
+    var n = parseInt(amt.textContent, 10) || 2;
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('.rc-step-btn');
+      if (!b) return;
+      n = Math.min(12, Math.max(1, n + parseInt(b.dataset.step, 10)));
+      amt.textContent = n;
+      amt.classList.remove('pop'); void amt.offsetWidth; amt.classList.add('pop');
+    });
+  }
+
+  // метка шага：Плавная прокрутка внутри страницы и переключение выделения
+  document.querySelectorAll('[data-step-tab]').forEach(function (tab) {
+    tab.addEventListener('click', function (e) {
+      var id = tab.getAttribute('href');
+      var target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var tabs = tab.parentNode.querySelectorAll('.step-tab');
+      tabs.forEach(function (t) { t.classList.remove('on'); });
+      tab.classList.add('on');
+    });
+  });
+})();
+</script>
+{% endblock %}

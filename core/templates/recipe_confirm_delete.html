@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Удалить рецепт{% endblock %}
+{% block content %}
+<div class="card form-card" style="text-align:center">
+  <h1>🗑 Подтвердить удаление</h1>
+  <p>Вы уверены, что хотите удалить рецепт? <b>「{{ recipe.name }}」</b> ?</p>
+  <p class="hint">Ее ингредиенты, шаги и соответствующие детали плана будут удалены вместе (каскадное удаление), и эту операцию невозможно восстановить.</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger">Подтвердить удаление</button>
+    <a class="btn btn-ghost" href="{% url 'recipe_detail' recipe.pk %}">Отмена</a>
+  </form>
+</div>
+{% endblock %}

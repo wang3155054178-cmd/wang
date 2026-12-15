@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Авторизоваться · Кулинарная книга{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <div style="text-align:center;margin-bottom:10px"><span class="logo-mark" style="display:inline-flex">🍳</span></div>
+  <h1 style="text-align:center">Добро пожаловать</h1>
+  <p class="hint" style="text-align:center;margin-top:0">Войдите в систему, чтобы продолжить управлять своей пищевой жизнью</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for f in form %}
+      <label>{{ f.label }}</label>
+      {{ f }} {{ f.errors }}
+    {% endfor %}
+    <button class="btn btn-primary btn-block" style="margin-top:20px">Авторизоваться</button>
+  </form>
+  <p style="text-align:center;margin-top:16px" class="hint">
+    Нет аккаунта?<a href="{% url 'register' %}" style="color:var(--brand-deep);font-weight:600">зарегистрироваться</a>
+    · <a href="{% url 'forgot' %}">Восстановить пароль</a>
+  </p>
+</div>
+{% endblock %}

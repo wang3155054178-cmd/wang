@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ target.nickname|default:target.username }} Домашняя страница{% endblock %}
+{% block content %}
+<div class="card profile-card">
+  {% if target.avatar %}<img class="avatar avatar-lg" src="{{ target.avatar.url }}" alt="">{% else %}<span class="avatar avatar-lg avatar-blank">👤</span>{% endif %}
+  <div class="grow">
+    <h1 style="font-size:20px;margin:0 0 4px">{{ target.nickname|default:target.username }}</h1>
+    <p style="margin:0 0 4px;color:var(--ink-2)">{{ target.bio|default:'Этот пользователь ленив и у него еще нет профиля' }}</p>
+    <p style="margin:0;font-size:13px;color:var(--ink-3)">
+      вентилятор <b data-followers>{{ followers_count }}</b> · сосредоточиться на {{ following_count }} · Публичный рецепт {{ recipes|length }}
+    </p>
+  </div>
+  {% if target != user %}
+    <button class="btn {% if followed %}btn-ghost{% else %}btn-primary{% endif %} {% if followed %}on{% endif %}"
+            data-follow-url="{% url 'follow_toggle' target.pk %}">
+      {% if followed %}Уже подписан{% else %}+ сосредоточиться на{% endif %}
+    </button>
+  {% endif %}
+</div>
+
+<h2 style="font-size:18px">Публичный рецепт</h2>
+{% if recipes %}
+<div class="grid grid-3">{% for r in recipes %}{% include '_recipe_card.html' with recipe=r show_counts=1 %}{% endfor %}</div>
+{% else %}
+<div class="empty"><div class="big">🍽</div>TA Рецепт пока не опубликован.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}список покупок{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>🛒 список покупок</h1>
+  <form method="post" action="{% url 'shopping_generate' %}" class="head-tools" style="margin-bottom:0">
+    {% csrf_token %}
+    <label class="date-pick-label">Дата начала <input type="date" name="start" value="{{ default_start }}" style="width:165px"></label>
+    <label class="date-pick-label">дата окончания <input type="date" name="end" value="{{ default_end }}" style="width:165px"></label>
+    <button class="btn btn-primary">📅 Создать манифест</button>
+  </form>
+</div>
+<p class="page-sub">Автоматически суммируйте ингредиенты по плану в выбранном диапазоне дат (те, которые уже есть дома, будут проверены автоматически).</p>
+
+{% if lists %}
+  {% for l in lists %}
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <h3 style="margin:0">{{ l.title }}</h3>
+      <form method="post" action="{% url 'shopping_delete' l.pk %}">
+        {% csrf_token %}<button class="btn btn-sm btn-danger">удалить список</button>
+      </form>
+    </div>
+    {% for item in l.items.all %}
+      <div class="shop-item {% if item.is_bought %}bought{% endif %}">
+        <input type="checkbox" {% if item.is_bought %}checked{% endif %} data-toggle-url="{% url 'shopping_toggle' item.pk %}">
+        <span class="name">{{ item.ingredient_name }}</span>
+        <span class="qty">{{ item.quantity }}{{ item.unit }}</span>
+      </div>
+    {% empty %}
+      <p class="hint">Список пуст</p>
+    {% endfor %}
+  </div>
+  {% endfor %}
+{% else %}
+<div class="empty"><div class="big">🛍</div>Если у вас еще нет списка покупок, нажмите в правом верхнем углу"Генерировать по еженедельному графику"Попробуйте.</div>
+{% endif %}
+{% endblock %}

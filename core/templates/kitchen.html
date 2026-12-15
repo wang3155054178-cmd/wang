@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}моя кухня{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>🧑‍🍳 моя кухня</h1>
+  <div class="head-tools">
+    <a class="btn btn-ghost" href="{% url 'categories' %}">📂 Классификация менеджмента</a>
+    <a class="btn btn-primary" href="{% url 'recipe_create' %}">＋ Создать рецепт</a>
+  </div>
+</div>
+
+<form class="searchbar" method="get">
+  <input type="text" name="q" value="{{ q }}" placeholder="Ищите мои рецепты...">
+  <select name="cat">
+    <option value="">Все категории</option>
+    {% for c in categories %}
+      <option value="{{ c.id }}" {% if c.id|stringformat:"s" == current_cat %}selected{% endif %}>{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-ghost">фильтр</button>
+</form>
+
+{% if recipes %}
+<div class="grid grid-3">
+  {% for r in recipes %}
+    <div class="kitchen-card-wrap">
+      {% include '_recipe_card.html' with recipe=r show_counts=0 %}
+      <div class="meta-row kitchen-actions">
+        <span class="badge {{ r.is_public|yesno:'badge-public,badge-private' }}">{{ r.is_public|yesno:'общественный,частный' }}</span>
+        <span class="kitchen-action-btns">
+          <a class="btn btn-sm btn-ghost" href="{% url 'recipe_edit' r.pk %}">редактировать</a>
+          <a class="btn btn-sm btn-danger" href="{% url 'recipe_delete' r.pk %}">удалить</a>
+        </span>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty"><div class="big">🥘</div>Рецепта пока нет, нажмите в правом верхнем углу"Создать рецепт"Начать запись.</div>
+{% endif %}
+{% endblock %}

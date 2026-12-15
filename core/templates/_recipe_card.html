@@ -1,0 +1,27 @@
+{% with r=recipe %}
+<a class="recipe-card" href="{% url 'recipe_detail' r.pk %}">
+  <div class="card-cover cover-{% cycle 'pink' 'yellow' 'blue' 'purple' %}">
+    {% if r.cover %}<img src="{{ r.cover.url }}" alt="">{% else %}🍲{% endif %}
+  </div>
+  <div class="card-body">
+    <div class="card-title">{{ r.name }}</div>
+    <div class="card-meta">
+      {% if r.user %}<span>👤 {{ r.user.nickname|default:r.user.username }}</span>{% endif %}
+      <span>⏱ {{ r.cook_time }}минута</span>
+      <span>{{ r.difficulty }}</span>
+      <span>{{ r.servings }}доля человека</span>
+      {% if r.calories %}<span>{{ r.calories }} kcal</span>{% endif %}
+      {% if show_counts %}
+        <span>❤️ {{ r.like_count }}</span><span>⭐ {{ r.favorite_count }}</span>
+      {% endif %}
+    </div>
+  </div>
+  {% if r.recipe_tags.all %}
+  <div class="card-tags">
+    {% for rt in r.recipe_tags.all %}
+      <span class="tag">{{ rt.tag.name }}</span>
+    {% endfor %}
+  </div>
+  {% endif %}
+</a>
+{% endwith %}

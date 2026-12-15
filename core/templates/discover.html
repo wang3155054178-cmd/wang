@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Дискавери Плаза{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>🧭 Дискавери Плаза</h1>
+  <div class="head-tools">
+    <form method="get" class="searchbar" style="margin-bottom:0">
+      <input type="text" name="q" value="{{ q }}" placeholder="Найти название рецепта...">
+      <input type="text" name="author" value="{{ author }}" placeholder="Поиск по автору...">
+      <select name="sort">
+        <option value="latest" {% if sort == 'latest' %}selected{% endif %}>Последние релизы</option>
+        <option value="hot" {% if sort == 'hot' %}selected{% endif %}>самый популярный</option>
+      </select>
+      <button class="btn btn-primary">поиск</button>
+    </form>
+  </div>
+</div>
+
+{% if hot_tags %}
+<div class="chip-row">
+  <a class="chip {% if not tag %}on{% endif %}" href="{% url 'discover' %}">все</a>
+  {% for t in hot_tags %}
+    <a class="chip {% if tag == t.name %}on{% endif %}" href="?tag={{ t.name|urlencode }}">{{ t.name }}</a>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if recipes %}
+<div class="waterfall">
+  {% for r in recipes %}
+    <div>
+      {% include '_recipe_card.html' with recipe=r show_counts=1 %}
+    </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty"><div class="big">🔍</div>Подходящих рецептов не найдено. Попробуйте изменить ключевые слова.</div>
+{% endif %}
+{% endblock %}

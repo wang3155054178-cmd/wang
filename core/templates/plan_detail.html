@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% load kitchen_extras %}
+{% block title %}Детали программы{% endblock %}
+{% block content %}
+<div class="page-head">
+  <h1>🍽 {{ plan.plan_date|date:'YГод m месяц d день' }} {{ plan.meal_type }}</h1>
+  <div class="head-tools">
+    <a class="btn btn-primary" href="{% url 'cooking_mode' plan.pk %}">🔥 режим приготовления</a>
+    <a class="btn btn-ghost" href="{% url 'plan_edit' plan.pk %}">редактировать</a>
+    <a class="btn btn-danger" href="{% url 'plan_delete' plan.pk %}">удалить</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="meta-row" style="font-size:14px;gap:10px 16px">
+    <span>состояние：
+      {% if plan.status == 'Что нужно сделать' %}<span class="badge badge-wait">Что нужно сделать</span>
+      {% elif plan.status == 'Кулинария' %}<span class="badge badge-cook">Кулинария</span>
+      {% elif plan.status == 'Завершенный' %}<span class="badge badge-done">Завершенный</span>
+      {% else %}<span class="badge badge-cancel">Отменено</span>{% endif %}
+    </span>
+    <span class="pill">👥 {{ plan.people_num }}люди</span>
+    {% if plan.meal_time %}<span class="pill">⏰ {{ plan.meal_time|time:'H:i' }}</span>{% endif %}
+    {% if plan.weather %}<span class="pill">🌤 {{ plan.weather }}</span>{% endif %}
+    {% if plan.repeat_rule != 'Не повторяется' %}<span class="pill">🔁 {{ plan.repeat_rule }}</span>{% endif %}
+    {% if plan.remind_time %}<span class="pill">🔔 напоминать {{ plan.remind_time|time:'H:i' }}</span>{% endif %}
+  </div>
+  <div class="actions-row">
+    <form method="post" action="{% url 'plan_status' plan.pk %}">
+      {% csrf_token %}<input type="hidden" name="status" value="Кулинария">
+      <button class="btn btn-sm">Начать готовить</button>
+    </form>
+    <form method="post" action="{% url 'plan_status' plan.pk %}">
+      {% csrf_token %}<input type="hidden" name="status" value="Завершенный">
+      <button class="btn btn-sm">Отметить как завершенное</button>
+    </form>
+    <form method="post" action="{% url 'plan_status' plan.pk %}">
+      {% csrf_token %}<input type="hidden" name="status" value="Отменено">
+      <button class="btn btn-sm btn-danger">Отменить планы</button>
+    </form>
+  </div>
+  {% if plan.remark %}<p style="margin:14px 0 0">📝 {{ plan.remark }}</p>{% endif %}
+</div>
+
+<div class="card">
+  <h3 class="section-title">Список меню ({{ items|length }} блюдо)</h3>
+  {% if items %}
+  <ul class="meal-list">
+    {% for item in items %}
+    <li>
+      <div class="card-cover cover-sm cover-{% cycle 'pink' 'yellow' 'blue' 'purple' %}">
+        {% if item.recipe.cover %}<img src="{{ item.recipe.cover.url }}">{% else %}🍲{% endif %}
+      </div>
+      <div style="flex:1">
+        <a href="{% url 'recipe_detail' item.recipe.pk %}"><b>{{ item.recipe.name }}</b></a>
+        <div class="hint">
+          {{ item.servings }}Человек · {{ item.recipe.cook_time }}минута · {{ item.recipe.difficulty }}
+        </div>
+        {% if dish_warnings|get_item:item.recipe.pk %}
+          <div class="warnbox" style="margin:6px 0 0">⚠️ Содержит аллергены：{{ dish_warnings|get_item:item.recipe.pk|join:'、' }}</div>
+        {% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="hint">К этому блюду еще не добавлено ни одного блюда, перейдите<a href="{% url 'plan_edit' plan.pk %}" style="color:var(--brand-deep);font-weight:600">Изменить план</a>Добавьте это.</p>
+  {% endif %}
+</div>
+
+{% if items %}
+<div class="card">
+  <h3 class="section-title">🧺 Сравните необходимые ингредиенты с инвентарем</h3>
+  <table class="ing-table">
+    {% for item in items %}
+      {% for ing in item.recipe.ingredients.all %}
+        <tr>
+          <td>{{ ing.name }}</td>
+          <td>{{ ing.quantity }}</td>
+          <td>{% if ing.name in stock_names %}<span class="badge badge-done">Уже дома</span>{% else %}<span class="tag">Нужно купить</span>{% endif %}</td>
+        </tr>
+      {% endfor %}
+    {% endfor %}
+  </table>
+  <form method="post" action="{% url 'shopping_generate' %}" style="margin-top:14px">
+    {% csrf_token %}
+    <input type="hidden" name="plan_id" value="{{ plan.pk }}">
+    <button class="btn btn-ghost">🛒 Создайте список покупок для этого блюда</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

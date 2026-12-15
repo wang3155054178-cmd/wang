@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Редактировать профиль{% endblock %}
+{% block content %}
+<div class="card form-card">
+  <h1>Редактировать профиль</h1>
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for f in form %}
+      <label>{{ f.label }}</label>
+      {% if f.name == 'avatar' and user.avatar %}
+        <div style="margin-bottom:6px"><img class="avatar" style="width:52px;height:52px" src="{{ user.avatar.url }}"></div>
+      {% endif %}
+      {{ f }} {{ f.errors }}
+      {% if f.help_text %}<p class="hint" style="margin:4px 0">{{ f.help_text }}</p>{% endif %}
+    {% endfor %}
+    <button class="btn btn-primary btn-block" style="margin-top:20px">сохранять</button>
+  </form>
+</div>
+{% endblock %}

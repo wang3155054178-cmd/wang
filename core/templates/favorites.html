@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}моя коллекция{% endblock %}
+{% block content %}
+<div class="page-head"><h1>⭐ моя коллекция</h1></div>
+{% if recipes %}
+<div class="grid grid-3 grid-auto-fill">
+  {% for r in recipes %}{% include '_recipe_card.html' with recipe=r show_counts=1 %}{% endfor %}
+</div>
+{% else %}
+<div class="empty"><div class="big">⭐</div>Если вы еще не собрали его, перейдите по ссылке<a href="{% url 'discover' %}">Дискавери Плаза</a>Посмотрите.</div>
+{% endif %}
+{% endblock %}

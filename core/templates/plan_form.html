@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}{% if is_create %}Новый план{% else %}Изменить план{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><h1>{% if is_create %}🗓 Создать новый план приготовления{% else %}✏️ Изменить план{% endif %}</h1></div>
+
+<form method="post" class="card form-wide" novalidate>
+  {% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="form-row">
+    <div><label>Планируемая дата *</label>{{ form.plan_date }} {{ form.plan_date.errors }}</div>
+    <div><label>Тип питания</label>{{ form.meal_type }} {{ form.meal_type.errors }}</div>
+    <div><label>Время еды</label>{{ form.meal_time }} {{ form.meal_time.errors }}</div>
+    <div><label>Количество человек, обедающих</label>{{ form.people_num }} {{ form.people_num.errors }}</div>
+  </div>
+  <div class="form-row">
+    <div><label>записи погоды</label>{{ form.weather }} {{ form.weather.errors }}</div>
+    <div><label>состояние</label>{{ form.status }} {{ form.status.errors }}</div>
+  </div>
+  <div class="form-row">
+    <div><label>Повторить правила</label>{{ form.repeat_rule }} {{ form.repeat_rule.errors }}</div>
+    <div><label>время напоминания</label>{{ form.remind_time }} {{ form.remind_time.errors }}</div>
+  </div>
+  <label>Примечание</label>{{ form.remark }} {{ form.remark.errors }}
+
+  <fieldset class="formset">
+    <legend>🍽 Блюда для этого приема пищи (несколько блюд за один прием пищи)</legend>
+    {{ formset.management_form }}
+    <div id="item-tbody">
+    {% for f in formset %}
+      <div class="step-row">
+        <div class="inline-row">
+          <span>Тарелки</span><span class="grow">{{ f.recipe }} {{ f.recipe.errors }}</span>
+          <span>количество копий</span><span class="num">{{ f.servings }} {{ f.servings.errors }}</span>
+        </div>
+      </div>
+    {% endfor %}
+    </div>
+    <button type="button" class="btn btn-sm btn-ghost" data-add-row="#item-tbody" style="margin-top:8px">＋ Добавить блюдо</button>
+    <p class="hint" style="margin:10px 0 0">Выбор оставить пустые строки будет игнорироваться; можно организовать несколько блюд, чтобы сформировать еду.</p>
+  </fieldset>
+
+  <div class="actions-row">
+    <button class="btn btn-primary">💾 сохранить план</button>
+    <a class="btn btn-ghost" href="{% url 'calendar' %}">Отмена</a>
+  </div>
+</form>
+{% endblock %}
