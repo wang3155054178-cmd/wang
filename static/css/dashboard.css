@@ -622,7 +622,8 @@ body.cal-full .pc-cell.active .pc-cover {
 
 /* правая панель:той же высоты, что и календарик слева (на уровне нижнего края); если список блюд слишком длинный, он будет прокручиваться внутри */
 body.cal-full .day-detail {
-  flex: 0 0 340px;                     /* flex Нижняя фиксированная ширина правой панели */
+  flex: 0 1 400px;                     /* Немного шире правая панель; сжимается на узких экранах. */
+  min-width: 340px;
   height: auto; min-height: 0;          /* Фиксированной высоты нет, оставьте значение stretch, чтобы вытянуть ее на ту же высоту, что и левая сторона. */
   align-self: stretch;
   display: flex; flex-direction: column;
@@ -630,7 +631,10 @@ body.cal-full .day-detail {
 }
 /* Календарь слева также заполняет всю высоту строки, обеспечивая строгое выравнивание левого и правого нижних краев. */
 body.cal-full .cal-layout > .photo-cal { align-self: stretch; }
-body.cal-full .dd-head { flex: none; }
+body.cal-full .dd-head { flex: none; flex-wrap: nowrap; }
+body.cal-full .dd-head h2 { flex: 1 1 auto; min-width: 0; }
+body.cal-full .dd-actions { flex: 0 0 auto; }
+body.cal-full .dd-actions .btn { font-size: 10px; padding: 4px 8px; white-space: nowrap; }
 body.cal-full .dd-photo-wall { flex: none; }
 body.cal-full .dd-meals { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
 
