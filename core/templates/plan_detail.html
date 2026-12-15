@@ -13,7 +13,7 @@
 
 <div class="card">
   <div class="meta-row" style="font-size:14px;gap:10px 16px">
-    <span>состояние：
+    <span>состояние:
       {% if plan.status == 'Что нужно сделать' %}<span class="badge badge-wait">Что нужно сделать</span>
       {% elif plan.status == 'Кулинария' %}<span class="badge badge-cook">Кулинария</span>
       {% elif plan.status == 'Завершенный' %}<span class="badge badge-done">Завершенный</span>
@@ -57,7 +57,7 @@
           {{ item.servings }}Человек · {{ item.recipe.cook_time }}минута · {{ item.recipe.difficulty }}
         </div>
         {% if dish_warnings|get_item:item.recipe.pk %}
-          <div class="warnbox" style="margin:6px 0 0">⚠️ Содержит аллергены：{{ dish_warnings|get_item:item.recipe.pk|join:'、' }}</div>
+          <div class="warnbox" style="margin:6px 0 0">⚠️ Содержит аллергены:{{ dish_warnings|get_item:item.recipe.pk|join:', ' }}</div>
         {% endif %}
       </div>
     </li>

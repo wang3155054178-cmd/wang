@@ -9,9 +9,9 @@
 
   {% for dish in dishes %}
   <div class="cook-dish">
-    <h2>{{ dish.recipe.name }} <small class="cook-muted">（{{ dish.servings }}доля человека)</small></h2>
+    <h2>{{ dish.recipe.name }} <small class="cook-muted">({{ dish.servings }}доля человека)</small></h2>
     {% if dish.warnings %}
-      <div class="warnbox">⚠️ Содержит аллергены：{{ dish.warnings|join:'、' }}</div>
+      <div class="warnbox">⚠️ Содержит аллергены:{{ dish.warnings|join:', ' }}</div>
     {% endif %}
     <h3>🥕 Ингредиенты</h3>
     <table class="ing-table">

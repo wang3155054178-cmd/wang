@@ -10,10 +10,10 @@ class User(AbstractUser):
     bio = models.CharField('Профиль', max_length=255, blank=True)
     avatar = models.ImageField('аватар', upload_to='avatars/', blank=True, null=True)
     preferences = models.CharField('диетические предпочтения', max_length=255, blank=True,
-                                   help_text='нравиться：Слегка острый, без кориандра')
+                                   help_text='нравиться:Слегка острый, без кориандра')
     allergens = models.CharField('аллергены', max_length=255, blank=True,
-                                 help_text='нравиться：Арахис, морепродукты, кратные запятыми.')
-    # —— Пищевой профиль (техническое задание 2)：тело/деятельность/цель/ограничение)——
+                                 help_text='нравиться:Арахис, морепродукты, кратные запятыми.')
+    # —— Пищевой профиль (техническое задание 2):тело/деятельность/цель/ограничение)——
     date_of_birth = models.DateField('Дата рождения', null=True, blank=True)
     height = models.PositiveIntegerField('высота(cm)', null=True, blank=True)
     weight = models.DecimalField('масса(kg)', max_digits=5, decimal_places=1,
@@ -46,8 +46,8 @@ class User(AbstractUser):
         if not (self.height and self.weight and self.date_of_birth):
             return None
         age = (datetime.date.today() - self.date_of_birth).days // 365
-        # 10*kg + 6.25*cm - 5*age + 5（Нейтральная константа, среднее значение мужчин и женщин составляет 5/-161, а 5 – это компромисс, который смещается в сторону мужчин.
-        # Здесь используется общее приближение, когда пол неизвестен.：+5）
+        # 10*kg + 6.25*cm - 5*age + 5(Нейтральная константа, среднее значение мужчин и женщин составляет 5/-161, а 5 – это компромисс, который смещается в сторону мужчин.
+        # Здесь используется общее приближение, когда пол неизвестен.:+5)
         return 10 * float(self.weight) + 6.25 * self.height - 5 * age + 5
 
     def tdee(self):
@@ -123,7 +123,7 @@ class Recipe(models.Model):
         if not (user.is_authenticated and user.allergens):
             return []
         tokens = [a.strip() for a in
-                  user.allergens.replace('，', ',').replace('、', ',').split(',') if a.strip()]
+                  user.allergens.replace(', ', ',').replace(', ', ',').split(',') if a.strip()]
         names = ''.join(i.name for i in self.ingredients.all())
         return [t for t in tokens if t in names]
 
@@ -178,7 +178,7 @@ class Plan(models.Model):
         verbose_name = verbose_name_plural = 'план приготовления'
 
     def __str__(self):
-        return f'{self.plan_date} {self.meal_type}（{self.user}）'
+        return f'{self.plan_date} {self.meal_type}({self.user})'
 
 
 # 7. Детали плана (PlanItem) —— Реализуйте «один прием пищи из нескольких блюд»

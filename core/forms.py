@@ -31,8 +31,8 @@ class ProfileForm(forms.ModelForm):
                   'goal', 'daily_calorie_target')
         widgets = {
             'bio': forms.Textarea(attrs={'rows': 3}),
-            'preferences': forms.TextInput(attrs={'placeholder': 'нравиться：Слегка острый, без кориандра'}),
-            'allergens': forms.TextInput(attrs={'placeholder': 'нравиться：Арахис, морепродукты (разделяйте запятыми)'}),
+            'preferences': forms.TextInput(attrs={'placeholder': 'нравиться:Слегка острый, без кориандра'}),
+            'allergens': forms.TextInput(attrs={'placeholder': 'нравиться:Арахис, морепродукты (разделяйте запятыми)'}),
             'date_of_birth': forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
             'weight': forms.NumberInput(attrs={'step': '0.1', 'min': '1'}),
             'height': forms.NumberInput(attrs={'min': '1'}),
@@ -41,7 +41,7 @@ class ProfileForm(forms.ModelForm):
 
 
 class ForgotForm(forms.Form):
-    """Демонстрационная среда без службы электронной почты：Подтвердите свою личность через имя пользователя + адрес электронной почты и напрямую сбросьте пароль."""
+    """Демонстрационная среда без службы электронной почты:Подтвердите свою личность через имя пользователя + адрес электронной почты и напрямую сбросьте пароль."""
     username = forms.CharField(label='имя пользователя')
     email = forms.EmailField(label='Зарегистрировать электронную почту')
 
@@ -161,7 +161,7 @@ class DayPhotoForm(forms.ModelForm):
         fields = ('date', 'photo', 'note', 'recipe')
         widgets = {
             'date': forms.DateInput(attrs={'type': 'date'}),
-            'note': forms.TextInput(attrs={'placeholder': 'Например：Воскресный домашний ужин'}),
+            'note': forms.TextInput(attrs={'placeholder': 'Например:Воскресный домашний ужин'}),
         }
         labels = {
             'date': 'дата', 'photo': 'Фотографии блюд', 'note': 'Подпись к фотографии', 'recipe': 'Сопутствующие рецепты (необязательно)',

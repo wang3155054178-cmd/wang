@@ -22,8 +22,8 @@ def _env_bool(name, default=False):
     return os.environ.get(name, str(default)).strip().lower() in ('1', 'true', 'yes', 'on')
 
 
-# Конфигурация безопасности：Все это можно переопределить с помощью переменных среды, а локальная разработка сохраняет доступные значения по умолчанию.
-# Производственная среда должна быть настроена DJANGO_SECRET_KEY/DJANGO_DEBUG.=false / DJANGO_ALLOWED_HOSTS。
+# Конфигурация безопасности:Все это можно переопределить с помощью переменных среды, а локальная разработка сохраняет доступные значения по умолчанию.
+# Производственная среда должна быть настроена DJANGO_SECRET_KEY/DJANGO_DEBUG.=false / DJANGO_ALLOWED_HOSTS.
 SECRET_KEY = os.environ.get(
     'DJANGO_SECRET_KEY',
     'django-insecure-dev-only-t#q_h4ujvur$_2ctikrr(op-t$q$&@#4a*gkhs@n_i2li#t=zg')

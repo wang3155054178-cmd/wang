@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block title %}{% if is_create %}Создать рецепт{% else %}Редактировать рецепт{% endif %}{% endblock %}
 {% block content %}
-<div class="page-head"><h1>{% if is_create %}📝 Создать рецепт{% else %}✏️ редактировать：{{ recipe.name }}{% endif %}</h1></div>
+<div class="page-head"><h1>{% if is_create %}📝 Создать рецепт{% else %}✏️ редактировать:{{ recipe.name }}{% endif %}</h1></div>
 
 <form method="post" enctype="multipart/form-data" class="card form-wide" novalidate>
   {% csrf_token %}
@@ -20,7 +20,7 @@
   <div class="form-row">
     <div><label>обложка</label>{{ form.cover }} {{ form.cover.errors }}</div>
     <div style="flex:2"><label>Теги (несколько через запятую)</label>
-      <input type="text" name="tags" value="{{ tags_raw }}" placeholder="нравиться：Быстрые блюда,низкая калорийность,вегетарианская диета">
+      <input type="text" name="tags" value="{{ tags_raw }}" placeholder="нравиться:Быстрые блюда,низкая калорийность,вегетарианская диета">
     </div>
   </div>
   <label>Советы</label>{{ form.tips }} {{ form.tips.errors }}
@@ -48,7 +48,7 @@
       {% endfor %}
       </tbody>
     </table>
-    <button type="button" class="btn btn-sm btn-ghost" data-add-row="#ing-tbody" style="margin-top:10px">＋ Добавить ингредиенты</button>
+    <button type="button" class="btn btn-sm btn-ghost" data-add-row="#ing-tbody" style="margin-top:10px">+ Добавить ингредиенты</button>
   </fieldset>
 
   <fieldset class="formset">
@@ -66,7 +66,7 @@
       </div>
     {% endfor %}
     </div>
-    <button type="button" class="btn btn-sm btn-ghost" data-add-row="#step-tbody">＋ Добавить шаги</button>
+    <button type="button" class="btn btn-sm btn-ghost" data-add-row="#step-tbody">+ Добавить шаги</button>
   </fieldset>
 
   <div class="actions-row">

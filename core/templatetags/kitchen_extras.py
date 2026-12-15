@@ -5,7 +5,7 @@ register = template.Library()
 
 @register.filter
 def get_item(dict_obj, key):
-    """В шаблоне нажмите key, чтобы получить значение словаря.：by_day|get_item:day"""
+    """В шаблоне нажмите key, чтобы получить значение словаря.:by_day|get_item:day"""
     if dict_obj is None:
         return []
     return dict_obj.get(key, [])

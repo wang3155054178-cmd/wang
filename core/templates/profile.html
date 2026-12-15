@@ -15,8 +15,8 @@
     <h2 style="margin:0 0 4px">{{ user.nickname|default:user.username }}</h2>
     <p style="margin:0 0 4px;color:var(--ink-2)">{{ user.bio|default:'Профиля пока нет' }}</p>
     <p style="margin:0;font-size:13px;color:var(--ink-3)">
-      {% if user.preferences %}🥢 диетические предпочтения：{{ user.preferences }}{% endif %}
-      {% if user.allergens %} · ⚠️ аллергены：{{ user.allergens }}{% endif %}
+      {% if user.preferences %}🥢 диетические предпочтения:{{ user.preferences }}{% endif %}
+      {% if user.allergens %} · ⚠️ аллергены:{{ user.allergens }}{% endif %}
     </p>
   </div>
 </div>

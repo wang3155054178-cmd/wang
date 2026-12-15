@@ -15,7 +15,7 @@ from core.models import Favorite, Plan, Recipe, Tag, User, UserFollow
 
 
 def home(request):
-    """Домашняя панель：Мини-календарь на неделю + трехразовое питание на сегодня + уровень завершения на эту неделю + популярные рекомендации"""
+    """Домашняя панель:Мини-календарь на неделю + трехразовое питание на сегодня + уровень завершения на эту неделю + популярные рекомендации"""
     if not request.user.is_authenticated:
         return redirect('login')
     user = request.user
@@ -31,7 +31,7 @@ def home(request):
         if p.plan_date in by_day:
             by_day[p.plan_date].append(p)
 
-    # мини-календарь на неделю：Ежедневная дата + цветовые точки запланированного типа приема пищи
+    # мини-календарь на неделю:Ежедневная дата + цветовые точки запланированного типа приема пищи
     week_days = []
     for i, d in enumerate(days):
         week_days.append({
@@ -57,7 +57,7 @@ def home(request):
         meals_today.append({'meal_type': mt, 'icon': icon,
                             'plan': ps[0] if ps else None, 'dish': dish})
 
-    # Рекомендуется для вас：Публикуйте популярные рецепты (за исключением ваших собственных)
+    # Рекомендуется для вас:Публикуйте популярные рецепты (за исключением ваших собственных)
     recos = (Recipe.objects.filter(is_public=True).exclude(user=user)
              .select_related('user').order_by('-like_count', '-favorite_count')[:5])
 
@@ -69,7 +69,7 @@ def home(request):
         'favorites': Favorite.objects.filter(user=user).count(),
     }
 
-    # Панель рекомендаций справа：Список / Избранные / Популярные авторы / Stock Dots
+    # Панель рекомендаций справа:Список / Избранные / Популярные авторы / Stock Dots
     rec_list = list(recos[:4])
     feature_recipe = rec_list[0] if rec_list else user.recipes.first()
     if feature_recipe is None:
@@ -84,7 +84,7 @@ def home(request):
     ingredients = list(user.inventory.all()[:6])
     ingredient_count = user.inventory.count()
 
-    # Третий шаг：Отдайте приоритет переходу к запланированному на сегодня режиму приготовления, в противном случае вернитесь к календарному расписанию.
+    # Третий шаг:Отдайте приоритет переходу к запланированному на сегодня режиму приготовления, в противном случае вернитесь к календарному расписанию.
     cook_plan = None
     for m in meals_today:
         if m['plan'] and m['dish']:
@@ -137,7 +137,7 @@ def password_change_view(request):
 
 
 def forgot_password_view(request):
-    """Демонстрационная среда без службы электронной почты：Имя пользователя + адрес электронной почты. Установите новый пароль сразу после подтверждения личности (входить в систему не требуется)"""
+    """Демонстрационная среда без службы электронной почты:Имя пользователя + адрес электронной почты. Установите новый пароль сразу после подтверждения личности (входить в систему не требуется)"""
     step = 1
     if request.method == 'POST':
         if 'username' in request.POST:

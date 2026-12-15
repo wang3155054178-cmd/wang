@@ -9,7 +9,7 @@
   <a href="{% url 'inventory' %}?filter=today" class="stat {% if active_filter == 'today' %}stat-active{% endif %}"><b>{{ today_count }}</b><span>Срок действия истекает сегодня</span></a>
   <a href="{% url 'inventory' %}?filter=expired" class="stat {% if active_filter == 'expired' %}stat-active{% endif %}"><b>{{ expired_count }}</b><span>Истекший</span></a>
 </div>
-{% if active_filter != 'all' %}<p class="stat-hint">Просмотр「{% if active_filter == 'fresh' %}Сохранение свежести{% elif active_filter == 'today' %}Срок действия истекает сегодня{% else %}Истекший{% endif %}」· <a href="{% url 'inventory' %}">Показать все</a></p>{% endif %}
+{% if active_filter != 'all' %}<p class="stat-hint">Просмотр"{% if active_filter == 'fresh' %}Сохранение свежести{% elif active_filter == 'today' %}Срок действия истекает сегодня{% else %}Истекший{% endif %}"· <a href="{% url 'inventory' %}">Показать все</a></p>{% endif %}
 
 <div class="card inventory-card">
   <h3 class="section-title">Введите существующие ингредиенты</h3>
@@ -20,7 +20,7 @@
       <div><label>количество</label>{{ form.quantity }} {{ form.quantity.errors }}</div>
       <div><label>единица</label>{{ form.unit }} {{ form.unit.errors }}</div>
       <div><label>Дата окончания срока</label>{{ form.expire_date }} {{ form.expire_date.errors }}</div>
-      <div class="inv-submit"><label>&nbsp;</label><button class="btn btn-primary">＋ Добавить в инвентарь</button></div>
+      <div class="inv-submit"><label>&nbsp;</label><button class="btn btn-primary">+ Добавить в инвентарь</button></div>
     </div>
   </form>
 </div>

@@ -18,7 +18,7 @@
   <a class="side-logo" href="{% url 'home' %}">
     <span class="logo-mark">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="25" height="25">
-        <!-- два молодых листочка：Свежие ингредиенты -->
+        <!-- два молодых листочка:Свежие ингредиенты -->
         <path d="M12 6.7c0-2.2 1.4-3.9 3.4-3.9 0 2.2-1.4 3.9-3.4 3.9Z"/>
         <path d="M12 6.7c0-2.2-1.4-3.9-3.4-3.9 0 2.2 1.4 3.9 3.4 3.9Z"/>
         <!-- Откройте книгу рецептов –>
@@ -31,7 +31,7 @@
 
   {% if user.is_authenticated %}
   <a class="side-add" href="{% url 'recipe_create' %}" title="Создать рецепт">
-    <span class="plus">＋</span><span>Создать рецепт</span>
+    <span class="plus">+</span><span>Создать рецепт</span>
   </a>
   {% endif %}
 

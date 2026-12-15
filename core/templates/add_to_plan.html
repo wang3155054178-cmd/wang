@@ -3,10 +3,10 @@
 {% block content %}
 <div class="card form-card">
   <h1>📅 Присоединяйтесь к программе</h1>
-  <p>Пучок <b>「{{ recipe.name }}」</b> Организовать определенное питание：</p>
+  <p>Пучок <b>"{{ recipe.name }}"</b> Организовать определенное питание:</p>
 
   {% if warnings %}
-  <div class="warnbox">⚠️ Уведомление：Этот рецепт содержит отмеченные вами аллергены— {{ warnings|join:'、' }}</div>
+  <div class="warnbox">⚠️ Уведомление:Этот рецепт содержит отмеченные вами аллергены— {{ warnings|join:', ' }}</div>
   {% endif %}
 
   {% if plans %}
@@ -15,7 +15,7 @@
     <label>Выберите план (дата + тип питания)</label>
     <select name="plan_id">
       {% for p in plans %}
-        <option value="{{ p.pk }}">{{ p.plan_date }} {{ p.meal_type }}（{{ p.status }}，{{ p.items.count }}блюдо)</option>
+        <option value="{{ p.pk }}">{{ p.plan_date }} {{ p.meal_type }}({{ p.status }}, {{ p.items.count }}блюдо)</option>
       {% endfor %}
     </select>
     <label>На сколько человек рассчитано это блюдо?</label>

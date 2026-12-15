@@ -1,6 +1,6 @@
 """Автоматизированное тестирование основных бизнес-процессов.
 
-крышка：Сертификация, рецепты CRUD и разрешения, взаимодействие с сообществом, планы питания,
+крышка:Сертификация, рецепты CRUD и разрешения, взаимодействие с сообществом, планы питания,
 Списки покупок, расчеты питания, история посещений и действия, связанные с повышением безопасности.
 """
 import datetime
@@ -241,7 +241,7 @@ class PlanTests(BaseUserMixin, TestCase):
         self.assertTrue(sl.items.filter(ingredient_name='Рис').exists())
 
     def test_weekly_generate_includes_repeats_and_scales_servings(self):
-        """Генерировать по неделям：Содержит повторяющиеся плановые проекции, дозировка увеличивается пропорционально количеству копий."""
+        """Генерировать по неделям:Содержит повторяющиеся плановые проекции, дозировка увеличивается пропорционально количеству копий."""
         from core.models import ShoppingList
         monday = datetime.date(2026, 12, 14)  # в понедельник
         # Один разовый план (понедельник), один еженедельный повторяющийся план (начиная со среды 16 декабря)
@@ -258,19 +258,19 @@ class PlanTests(BaseUserMixin, TestCase):
         })
         self.assertEqual(resp.status_code, 302)
         sl = ShoppingList.objects.get(user=self.user)
-        # Интервал 12/14~12/20，В том числе понедельник 200г + среда(12/16)800грамм = 1000грамм
+        # Интервал 12/14~12/20, В том числе понедельник 200г + среда(12/16)800грамм = 1000грамм
         item = sl.items.get(ingredient_name='Рис')
         self.assertEqual(item.quantity, '1000')
         self.assertEqual(item.unit, 'грамм')
 
     def test_shopping_custom_date_range(self):
-        """Пользовательский диапазон дат начала и окончания：Суммируются только планы внутри диапазона, и их уже не приходится нормировать на всю неделю."""
+        """Пользовательский диапазон дат начала и окончания:Суммируются только планы внутри диапазона, и их уже не приходится нормировать на всю неделю."""
         from core.models import ShoppingList
         # 12/14 понедельник 200г; Среда 16.12 200г
         for day in (datetime.date(2026, 12, 14), datetime.date(2026, 12, 16)):
             plan = Plan.objects.create(user=self.user, plan_date=day, meal_type='ужин')
             PlanItem.objects.create(plan=plan, recipe=self.recipe, servings=2)
-        # Выбирайте только 15.12.~12/15，Должно включать только ничего после 16 декабря и ничего до 14 декабря. → Список пуст
+        # Выбирайте только 15.12.~12/15, Должно включать только ничего после 16 декабря и ничего до 14 декабря. → Список пуст
         self.client.post(reverse('shopping_generate'), {
             'start': '2026-12-15', 'end': '2026-12-15',
         })
@@ -284,7 +284,7 @@ class PlanTests(BaseUserMixin, TestCase):
         self.assertEqual(sl.items.get(ingredient_name='Рис').quantity, '400')
 
     def test_inventory_stat_filter(self):
-        """Фильтр карточек статистики запасов：Каждый элемент фильтра возвращает ингредиенты только в соответствующем статусе."""
+        """Фильтр карточек статистики запасов:Каждый элемент фильтра возвращает ингредиенты только в соответствующем статусе."""
         from core.models import Inventory
         today = datetime.date.today()
         Inventory.objects.create(user=self.user, ingredient_name='Свежий', expire_date=today + datetime.timedelta(days=3))

@@ -1,4 +1,4 @@
-/* Универсальное взаимодействие：Нравится/Собирать/Подписаться/Проверка покупок (fetch + CSRF) */
+/* Универсальное взаимодействие:Нравится/Собирать/Подписаться/Проверка покупок (fetch + CSRF) */
 
 function getCookie(name) {
   const m = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
@@ -57,7 +57,7 @@ document.addEventListener('change', e => {
   }
 });
 
-// Динамически добавлять строки в набор форм：Клонируйте последнюю строку и перенумеруйте ее, чтобы префикс набора форм Django был непрерывным.
+// Динамически добавлять строки в набор форм:Клонируйте последнюю строку и перенумеруйте ее, чтобы префикс набора форм Django был непрерывным.
 document.addEventListener('click', e => {
   const addBtn = e.target.closest('[data-add-row]');
   if (!addBtn) return;
@@ -75,7 +75,7 @@ document.addEventListener('click', e => {
   clone.querySelectorAll('select').forEach(s => s.selectedIndex = 0);
   tbody.appendChild(clone);
 
-  // Перенумеровать：form-X-field -> form-Номер строки — field (префикс может быть ing/step и т. д.)
+  // Перенумеровать:form-X-field -> form-Номер строки — field (префикс может быть ing/step и т. д.)
   rows.push(clone);
   rows.forEach((row, idx) => {
     row.querySelectorAll('input, textarea, select').forEach(el => {

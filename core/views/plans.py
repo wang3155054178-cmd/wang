@@ -17,7 +17,7 @@ PlanItemFormSet = dj_forms.modelformset_factory(
 
 @login_required
 def calendar_view(request):
-    """календарь еды：Календарь с картинками блюд дня; поддерживает загрузку реальных фотографий и отображение их по дням"""
+    """календарь еды:Календарь с картинками блюд дня; поддерживает загрузку реальных фотографий и отображение их по дням"""
     def parse_date(value, fallback):
         try:
             return datetime.date.fromisoformat(value or '')
@@ -29,7 +29,7 @@ def calendar_view(request):
     selected_hint = parse_date(request.POST.get('photo_date') or request.GET.get('day'),
                                anchor)
 
-    # диапазон месяцев：Понедельник — первая строка, воскресенье — последняя строка.
+    # диапазон месяцев:Понедельник — первая строка, воскресенье — последняя строка.
     first_day = anchor.replace(day=1)
     grid_start = first_day - datetime.timedelta(days=first_day.weekday())
     if anchor.month == 12:
@@ -89,7 +89,7 @@ def calendar_view(request):
                 p.repeat_occurrence = True
                 by_day[d].append(p)
 
-    # защита：В один и тот же день сохраняется только один план для одного и того же типа питания, чтобы избежать некорректных исторических данных, показывающих несколько карточек одного и того же типа питания.
+    # защита:В один и тот же день сохраняется только один план для одного и того же типа питания, чтобы избежать некорректных исторических данных, показывающих несколько карточек одного и того же типа питания.
     for d, day_plans in by_day.items():
         seen_meals = set()
         deduped = []
@@ -111,7 +111,7 @@ def calendar_view(request):
     meal_order = {'завтрак': 0, 'Обед': 1, 'ужин': 2, 'Дополнительное питание': 3}
     meal_emoji = {'завтрак': '🥞', 'Обед': '🍱', 'ужин': '🍲', 'Дополнительное питание': '🍪'}
 
-    # Иллюстрированная стена：Размещайте изображение на обложке только на тех датах, где на самом деле расположены блюда/фотографии, а остальные даты оставляйте пустыми.
+    # Иллюстрированная стена:Размещайте изображение на обложке только на тех датах, где на самом деле расположены блюда/фотографии, а остальные даты оставляйте пустыми.
     # Галерея Doudi используется только для"Комплектация есть, но сама посуда без крышки."date, пустая дата никогда не будет указана.
     gallery = []
     try:
@@ -143,7 +143,7 @@ def calendar_view(request):
         photo_count = len(photos_by_day.get(day, []))
         plan_count = len(by_day.get(day, []))
         has_schedule = plan_count > 0 or photo_count > 0
-        # Публикуйте фотографии только после согласования：Приоритет будет отдан реальному прикрытию. В противном случае, если композиция есть, но обложка отсутствует, воспользуйтесь фотогалереей; оставьте пустые даты пустыми.
+        # Публикуйте фотографии только после согласования:Приоритет будет отдан реальному прикрытию. В противном случае, если композиция есть, но обложка отсутствует, воспользуйтесь фотогалереей; оставьте пустые даты пустыми.
         if covers:
             cover_url = covers[0]
         elif has_schedule:
@@ -208,7 +208,7 @@ def plan_create_view(request):
                                   prefix='item', form_kwargs={'user': request.user})
         if form.is_valid() and formset.is_valid():
             with transaction.atomic():
-                # Разрешен только один план для одного и того же типа питания в один и тот же день.：Если оно уже существует, объедините с ним это блюдо, чтобы избежать дублирования.
+                # Разрешен только один план для одного и того же типа питания в один и тот же день.:Если оно уже существует, объедините с ним это блюдо, чтобы избежать дублирования.
                 plan = Plan.objects.filter(
                     user=request.user,
                     plan_date=form.cleaned_data['plan_date'],
@@ -273,7 +273,7 @@ def plan_detail_view(request, pk):
     items = plan.items.select_related('recipe')
     dish_warnings = {item.recipe_id: item.recipe.allergen_warnings(request.user)
                      for item in items}
-    # Советы по инвентарю：Какие ингредиенты, использованные в этом блюде, уже есть у вас дома?
+    # Советы по инвентарю:Какие ингредиенты, использованные в этом блюде, уже есть у вас дома?
     stock_names = set(Inventory.objects.filter(user=request.user)
                       .values_list('ingredient_name', flat=True))
     return render(request, 'plan_detail.html', {
@@ -305,7 +305,7 @@ def plan_delete_view(request, pk):
 
 @login_required
 def cooking_mode_view(request, pk):
-    """режим приготовления：Просмотр пошаговых блюд на весь экран"""
+    """режим приготовления:Просмотр пошаговых блюд на весь экран"""
     plan = get_object_or_404(Plan, pk=pk, user=request.user)
     dishes = []
     for item in plan.items.select_related('recipe'):
@@ -321,7 +321,7 @@ def cooking_mode_view(request, pk):
 
 @login_required
 def add_to_plan_view(request, pk):
-    """Подробности из рецепта"Присоединяйтесь к программе напрямую"：Выбирайте себе еду дня"""
+    """Подробности из рецепта"Присоединяйтесь к программе напрямую":Выбирайте себе еду дня"""
     recipe = get_object_or_404(Recipe, pk=pk)
     if not recipe.visible_to(request.user):
         return render(request, '403.html', status=403)

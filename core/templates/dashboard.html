@@ -61,7 +61,7 @@
               <a class="btn btn-sm btn-ghost" href="{% url 'plan_detail' m.plan.pk %}">Посмотреть план</a>
             {% else %}
               <span class="dish">Не запланировано</span>
-              <span class="empty-tip"><a href="{% url 'plan_create' %}">＋ устроить обед</a></span>
+              <span class="empty-tip"><a href="{% url 'plan_create' %}">+ устроить обед</a></span>
             {% endif %}
           </div>
           {% endfor %}
@@ -109,9 +109,9 @@
           {% for it in ingredients %}
           <a class="ing-dot" href="{% url 'inventory' %}" title="{{ it.ingredient_name }}{% if it.quantity %} · {{ it.quantity }}{{ it.unit }}{% endif %}">{{ it.ingredient_name|slice:':1' }}</a>
           {% empty %}
-          <p class="hint" style="grid-column:1/-1;margin:0">Ингредиентов пока нет, нажмите на правый нижний угол ＋ добавить в</p>
+          <p class="hint" style="grid-column:1/-1;margin:0">Ингредиентов пока нет, нажмите на правый нижний угол + добавить в</p>
           {% endfor %}
-          <a class="ing-dot add" href="{% url 'inventory' %}" title="Добавить ингредиенты">＋</a>
+          <a class="ing-dot add" href="{% url 'inventory' %}" title="Добавить ингредиенты">+</a>
         </div>
       </div>
       <div class="card feature-card">
@@ -128,7 +128,7 @@
         </div>
         {% else %}
         <h3 class="fc-title">Рецепт еще не опубликован</h3>
-        <div class="fc-actions"><a class="btn btn-primary" href="{% url 'recipe_create' %}">＋ Выложить первое блюдо</a></div>
+        <div class="fc-actions"><a class="btn btn-primary" href="{% url 'recipe_create' %}">+ Выложить первое блюдо</a></div>
         {% endif %}
       </div>
     </div>
@@ -153,7 +153,7 @@
         <span class="rc-lbl">количество копий</span>
         <button type="button" class="rc-step-btn" data-step="-1" aria-label="уменьшать">−</button>
         <b id="rc-amt">2</b>
-        <button type="button" class="rc-step-btn" data-step="1" aria-label="Увеличивать">＋</button>
+        <button type="button" class="rc-step-btn" data-step="1" aria-label="Увеличивать">+</button>
         <span class="rc-lbl">доля человека</span>
         <span class="chip" style="margin-left:auto">EU</span>
         <span class="chip" style="margin-left:4px">Mtr</span>
@@ -195,7 +195,7 @@
 {% block extra_js %}
 <script>
 (function () {
-  // Увеличение или уменьшение количества копий：Нажмите +/-, чтобы обновить цифры и воспроизвести обратную связь.
+  // Увеличение или уменьшение количества копий:Нажмите +/-, чтобы обновить цифры и воспроизвести обратную связь.
   var amt = document.getElementById('rc-amt');
   if (amt) {
     var n = parseInt(amt.textContent, 10) || 2;
@@ -208,7 +208,7 @@
     });
   }
 
-  // метка шага：Плавная прокрутка внутри страницы и переключение выделения
+  // метка шага:Плавная прокрутка внутри страницы и переключение выделения
   document.querySelectorAll('[data-step-tab]').forEach(function (tab) {
     tab.addEventListener('click', function (e) {
       var id = tab.getAttribute('href');

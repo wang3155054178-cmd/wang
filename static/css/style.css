@@ -1,7 +1,7 @@
 /* =====================================================================
    Кулинарная книга · Поваренная книга — Design System v2
-   стиль：Теплая бежевая основа + садово-зеленый основной цвет + розовый/желтый/синий/фиолетовый мягкий вспомогательный цвет
-   макет：Плавающая иконка навигации в левой части рабочего стола (расширенная hover) · Панель Tab в нижней части мобильного терминала
+   стиль:Теплая бежевая основа + садово-зеленый основной цвет + розовый/желтый/синий/фиолетовый мягкий вспомогательный цвет
+   макет:Плавающая иконка навигации в левой части рабочего стола (расширенная hover) · Панель Tab в нижней части мобильного терминала
    ===================================================================== */
 
 /* ---------- Жетон дизайна ---------- */
@@ -168,11 +168,11 @@ h3 { font-size: 17px; font-weight: 700; margin: 0 0 10px; }
 }
 .grid { display: grid; gap: 18px; }
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); }
-/* Подробности рецепта нижняя половина：Ингредиенты + шаги фиксируются в двух столбцах, не оставляя места справа. */
+/* Подробности рецепта нижняя половина:Ингредиенты + шаги фиксируются в двух столбцах, не оставляя места справа. */
 .detail-lower { grid-template-columns: repeat(2, 1fr); }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-/* Классификационные элементы：Исправлено заполнение трех столбцов, чтобы избежать пробелов в правой части последней строки. */
+/* Классификационные элементы:Исправлено заполнение трех столбцов, чтобы избежать пробелов в правой части последней строки. */
 .cat-grid { grid-template-columns: repeat(3, 1fr); }
 /* Страница коллекции сохраняет исходный макет auto-fill (фиксированная ширина карты, естественное пустое пространство справа) – предпочтения пользователя. */
 .grid-auto-fill { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
@@ -199,7 +199,7 @@ h3 { font-size: 17px; font-weight: 700; margin: 0 0 10px; }
 .card-meta { color: var(--ink-3); font-size: 12.5px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
 .card-tags { padding: 0 16px 14px; display: flex; flex-wrap: wrap; gap: 6px; }
 
-/* моя кухня：Все карточки имеют одинаковую высоту, а обложка/информация/метка/панель действий строго выровнены. */
+/* моя кухня:Все карточки имеют одинаковую высоту, а обложка/информация/метка/панель действий строго выровнены. */
 .kitchen-card-wrap {
   display: flex; flex-direction: column; height: 100%; min-width: 0;
   background: var(--card); border-radius: var(--r-lg);
@@ -319,7 +319,7 @@ fieldset.formset th { text-align: left; font-size: 12px; color: var(--ink-3); fo
 .inline-row .grow { flex: 1; }
 .inline-row .num { width: 90px; }
 
-/* Таблица ингредиентов：Исправьте большое пустое пространство справа, вызванное тем, что table tr — это flex. */
+/* Таблица ингредиентов:Исправьте большое пустое пространство справа, вызванное тем, что table tr — это flex. */
 fieldset.formset table.ing-form-table { table-layout: fixed; width: 100%; }
 fieldset.formset tr.inline-row {
   display: table-row;
@@ -349,7 +349,7 @@ fieldset.formset .ing-del input[type=checkbox] { width: 16px; height: 16px; marg
 .searchbar input[type=text] { min-width: 210px; flex: 1; max-width: 300px; }
 .searchbar select { min-width: 130px; }
 
-/* ---------- Дискавери Плаза：Адаптивная прокладка, пустые столбцы не зарезервированы ---------- */
+/* ---------- Дискавери Плаза:Адаптивная прокладка, пустые столбцы не зарезервированы ---------- */
 .waterfall {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -456,7 +456,7 @@ fieldset.formset .ing-del input[type=checkbox] { width: 16px; height: 16px; marg
 .stat span { font-size: 12px; color: var(--ink-3); }
 
 .quick-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
-/* Личный центр, быстрый вход：Распределите весь ряд одинаковой ширины, растяните его, чтобы заполнить, и не оставляйте места с правой стороны. */
+/* Личный центр, быстрый вход:Распределите весь ряд одинаковой ширины, растяните его, чтобы заполнить, и не оставляйте места с правой стороны. */
 .profile-quick-links { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .profile-quick-links .qlink { justify-content: flex-start; min-height: 60px; }
 .qlink {
@@ -728,7 +728,7 @@ body.cooking .main-area { margin-left: 0; }
 }
 
 /* =====================================================================
-   Панель управления главной страницы (Dribbble три столбца：Основной контент + панель рекомендаций справа)
+   Панель управления главной страницы (Dribbble три столбца:Основной контент + панель рекомендаций справа)
    ===================================================================== */
 .dash-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
 .dash-main { min-width: 0; }

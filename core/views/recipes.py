@@ -9,7 +9,7 @@ from core.models import Ingredient, Recipe, RecipeTag, Step, Tag, ViewHistory
 
 
 def _split_tags(raw):
-    return [t.strip() for t in raw.replace('，', ',').replace('、', ',').split(',') if t.strip()]
+    return [t.strip() for t in raw.replace(', ', ',').replace(', ', ',').split(',') if t.strip()]
 
 
 def _save_tags(recipe, raw):
@@ -27,7 +27,7 @@ StepFormSet = dj_forms.modelformset_factory(
 
 @login_required
 def kitchen_view(request):
-    """моя кухня：Мой список рецептов поддерживает фильтрацию по категории и названию."""
+    """моя кухня:Мой список рецептов поддерживает фильтрацию по категории и названию."""
     recipes = Recipe.objects.filter(user=request.user).select_related('category')
     cat = request.GET.get('cat', '')
     q = request.GET.get('q', '')
@@ -171,7 +171,7 @@ def recipe_edit_view(request, pk):
         form = RecipeForm(instance=recipe, user=request.user)
         ing_formset = IngredientFormSet(queryset=recipe.ingredients.all(), prefix='ing')
         step_formset = StepFormSet(queryset=recipe.steps.all(), prefix='step')
-    tags_raw = '，'.join(rt.tag.name for rt in recipe.recipe_tags.select_related('tag'))
+    tags_raw = ', '.join(rt.tag.name for rt in recipe.recipe_tags.select_related('tag'))
     return render(request, 'recipe_form.html', {
         'form': form, 'ing_formset': ing_formset, 'step_formset': step_formset,
         'tags_raw': tags_raw, 'is_create': False, 'recipe': recipe,

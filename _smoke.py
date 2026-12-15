@@ -1,4 +1,4 @@
-# тест на дым：Используйте Django test client для перехода по основной странице (удалить после проверки)
+# тест на дым:Используйте Django test client для перехода по основной странице (удалить после проверки)
 import django, os, datetime
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'cookbook.settings')
 django.setup()
@@ -8,7 +8,7 @@ from core.models import Plan, PlanItem, Recipe, User, Like, Comment
 
 c = Client()
 
-# Не авторизован：Страница входа доступна, а защищенная страница перенаправляется
+# Не авторизован:Страница входа доступна, а защищенная страница перенаправляется
 r = c.get('/login/'); assert r.status_code == 200, ('login', r.status_code)
 r = c.get('/kitchen/'); assert r.status_code == 302, ('kitchen anon', r.status_code)
 
@@ -26,7 +26,7 @@ for p in pages:
     assert r.status_code == 200, (p, r.status_code)
     print('OK', p)
 
-# взаимодействие с сообществом：Нравится/отменить (требуется POST + JWT/CSRF закрытый test client)
+# взаимодействие с сообществом:Нравится/отменить (требуется POST + JWT/CSRF закрытый test client)
 r = c.post('/recipe/1/like/'); assert r.status_code == 200, r.status_code
 d = r.json(); print('like toggle ->', d)
 r = c.post('/recipe/1/like/'); print('like untoggle ->', r.json())
@@ -61,7 +61,7 @@ print('plan create OK, items =', plan.items.count(), '->', list(plan.items.value
 r = c.post('/shopping/generate/', {}); assert r.status_code == 302
 print('shopping generate OK')
 
-# Изменение разрешений для рецептов：Изменение чужого рецепта должно быть отклонено.
+# Изменение разрешений для рецептов:Изменение чужого рецепта должно быть отклонено.
 other = Recipe.objects.filter(user__username='onebite').first()
 r = c.get(f'/recipe/{other.pk}/edit/'); assert r.status_code == 404, ('perm', r.status_code)
 print('permission check OK (404 for foreign edit)')

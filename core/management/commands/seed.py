@@ -1,4 +1,4 @@
-"""Инициализируйте демонстрационные данные：python manage.py seed"""
+"""Инициализируйте демонстрационные данные:python manage.py seed"""
 import datetime
 
 from django.core.management.base import BaseCommand
@@ -141,16 +141,16 @@ class Command(BaseCommand):
             Favorite.objects.get_or_create(user=u, recipe=klwj)
         Recipe.objects.filter(pk=klwj.pk).update(favorite_count=1)
         Comment.objects.get_or_create(recipe=hld, user=xiaobai,
-                                      content='Это так вкусно! Как только колбаса поджарится, аромат наполняет дом.～')
+                                      content='Это так вкусно! Как только колбаса поджарится, аромат наполняет дом.~')
         Comment.objects.get_or_create(recipe=hld, user=meimei,
-                                      content='Спросить дальше：Сколько времени нужно, чтобы бланшировать снежный горох, чтобы получить самую хрустящую текстуру?')
+                                      content='Спросить дальше:Сколько времени нужно, чтобы бланшировать снежный горох, чтобы получить самую хрустящую текстуру?')
         Comment.objects.get_or_create(recipe=klwj, user=xiaobai,
                                       content='Любимец детей, я сделал это дважды с успехом!')
         UserFollow.objects.get_or_create(follower=xiaobai, following=onebite)
         UserFollow.objects.get_or_create(follower=meimei, following=onebite)
         UserFollow.objects.get_or_create(follower=xiaobai, following=meimei)
 
-        # ---- Копирование в один клик：xiaobai Скопируйте куриные крылышки с колой на свою кухню (по умолчанию частная) ----
+        # ---- Копирование в один клик:xiaobai Скопируйте куриные крылышки с колой на свою кухню (по умолчанию частная) ----
         if not Recipe.objects.filter(user=xiaobai, name__startswith='Куриные крылышки с колой').exists():
             copy = Recipe.objects.create(
                 user=xiaobai,
@@ -164,7 +164,7 @@ class Command(BaseCommand):
             for s in klwj.steps.all():
                 Step.objects.create(recipe=copy, step_num=s.step_num, instruction=s.instruction)
 
-        # ---- план：Несколько блюд за один прием ----
+        # ---- план:Несколько блюд за один прием ----
         today = datetime.date.today()
         lunch, _ = Plan.objects.get_or_create(
             user=xiaobai, plan_date=today, meal_type='Обед',
@@ -208,6 +208,6 @@ class Command(BaseCommand):
             User.objects.create_superuser('admin', 'admin@example.com', 'admin123456')
 
         self.stdout.write(self.style.SUCCESS('Создание демо-данных завершено'))
-        self.stdout.write('  Тестовый аккаунт：xiaobai / abc12345（аллергены：Морепродукты, кориандр)')
-        self.stdout.write('  Тестовый аккаунт：onebite / abc12345（OneBite официальный)')
-        self.stdout.write('  Опыт управления：admin / admin123456')
+        self.stdout.write('  Тестовый аккаунт:xiaobai / abc12345(аллергены:Морепродукты, кориандр)')
+        self.stdout.write('  Тестовый аккаунт:onebite / abc12345(OneBite официальный)')
+        self.stdout.write('  Опыт управления:admin / admin123456')

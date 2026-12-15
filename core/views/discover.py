@@ -9,7 +9,7 @@ from core.models import Comment, Favorite, Like, Recipe, UserFollow
 
 @login_required
 def discover_view(request):
-    """Дискавери Плаза：Каскадное отображение общедоступных рецептов поддерживает поиск/фильтрацию/сортировку."""
+    """Дискавери Плаза:Каскадное отображение общедоступных рецептов поддерживает поиск/фильтрацию/сортировку."""
     recipes = Recipe.objects.filter(is_public=True, status='published') \
         .select_related('user', 'category')
     q = request.GET.get('q', '').strip()

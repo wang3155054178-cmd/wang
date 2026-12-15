@@ -22,7 +22,7 @@
 
 <div class="grid grid-2">
   <div class="card">
-    <h3 class="section-title">Сегодняшний калорийный прогресс ({{ today }}）</h3>
+    <h3 class="section-title">Сегодняшний калорийный прогресс ({{ today }})</h3>
     {% if target %}
       {% widthratio consumed target 100 as pct %}
       <div class="progress" style="height:14px;border-radius:999px;background:var(--bg-soft);overflow:hidden;margin:14px 0">
@@ -30,7 +30,7 @@
       </div>
       <p style="color:var(--ink-2);margin:0">
         Согласованный <b>{{ consumed }}</b> / {{ target }} kcal
-        {% if remaining > 0 %}　Вы также можете принять ок. <b>{{ remaining }}</b> kcal{% else %}　Рекомендуемые значения превышены{% endif %}
+        {% if remaining > 0 %} Вы также можете принять ок. <b>{{ remaining }}</b> kcal{% else %} Рекомендуемые значения превышены{% endif %}
       </p>
     {% else %}
       <p style="color:var(--ink-2)">После завершения профиля питания отображается прогресс в калориях.</p>
@@ -39,9 +39,9 @@
   <div class="card">
     <h3 class="section-title">личные цели</h3>
     <p style="color:var(--ink-2);margin:8px 0">
-      {% if user.goal %}🎯 Цель：{{ user.get_goal_display }}{% else %}🎯 Цель：не установлено{% endif %}<br>
-      {% if user.activity_level %}🏃 Уровень активности：{{ user.get_activity_level_display }}{% else %}🏃 Уровень активности：не установлено{% endif %}<br>
-      {% if user.daily_calorie_target %}🔥 Пользовательское отопление：{{ user.daily_calorie_target }} kcal{% endif %}
+      {% if user.goal %}🎯 Цель:{{ user.get_goal_display }}{% else %}🎯 Цель:не установлено{% endif %}<br>
+      {% if user.activity_level %}🏃 Уровень активности:{{ user.get_activity_level_display }}{% else %}🏃 Уровень активности:не установлено{% endif %}<br>
+      {% if user.daily_calorie_target %}🔥 Пользовательское отопление:{{ user.daily_calorie_target }} kcal{% endif %}
     </p>
     <a class="btn btn-primary btn-sm" href="{% url 'profile_edit' %}">Изменить профиль питания</a>
   </div>

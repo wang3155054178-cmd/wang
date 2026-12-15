@@ -9,7 +9,7 @@ from core.models import Plan
 
 @login_required
 def nutrition_view(request):
-    """Персональный дашборд по питанию：BMR / TDEE / Рекомендуемые калории + оценка запланированного потребления на сегодня."""
+    """Персональный дашборд по питанию:BMR / TDEE / Рекомендуемые калории + оценка запланированного потребления на сегодня."""
     user = request.user
     today = datetime.date.today()
 
@@ -42,6 +42,6 @@ def nutrition_view(request):
 
 @login_required
 def history_view(request):
-    """Просмотреть историю：Рецепты, которые пользователь недавно просматривал."""
+    """Просмотреть историю:Рецепты, которые пользователь недавно просматривал."""
     recipes = [h.recipe for h in request.user.view_history.select_related('recipe__user')]
     return render(request, 'history.html', {'recipes': recipes})

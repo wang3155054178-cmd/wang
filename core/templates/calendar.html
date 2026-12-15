@@ -40,7 +40,7 @@
   </div>
 </div>
 
-{# ===== День отбора：Вращающийся круглый стол (отображаются все блюда дня) ===== #}
+{# ===== День отбора:Вращающийся круглый стол (отображаются все блюда дня) ===== #}
 {% if selected_date %}
 {% comment %}Собрать все блюда дня (для размещения за круглым столом){% endcomment %}
 {% all_dishes_of_day selected_plans as dishes_on_table %}
@@ -51,7 +51,7 @@
     </h2>
     <div class="dd-actions">
       <details class="meal-add">
-        <summary class="btn btn-primary btn-sm">＋ Добавить тип питания ▾</summary>
+        <summary class="btn btn-primary btn-sm">+ Добавить тип питания ▾</summary>
         <div class="meal-add-menu">
           <a href="{% url 'plan_create' %}?date={{ selected_date|date:'Y-m-d' }}&amp;meal=завтрак">🌅 завтрак</a>
           <a href="{% url 'plan_create' %}?date={{ selected_date|date:'Y-m-d' }}&amp;meal=Обед">☀️ Обед</a>
@@ -62,7 +62,7 @@
     </div>
   </div>
 
-  {# ===== Фотостена дня：Реальные фотографии блюд размещены ===== #}
+  {# ===== Фотостена дня:Реальные фотографии блюд размещены ===== #}
   <div class="dd-photo-wall">
     <div class="dd-wall-head">
       <span>📷 Изображение блюд дня</span>
@@ -139,7 +139,7 @@
     <div class="big">🍽️</div>
     <p>Плана питания на день пока нет</p>
     <details class="meal-add">
-      <summary class="btn btn-primary">＋ Добавить тип питания ▾</summary>
+      <summary class="btn btn-primary">+ Добавить тип питания ▾</summary>
       <div class="meal-add-menu">
         <a href="{% url 'plan_create' %}?date={{ selected_date|date:'Y-m-d' }}&amp;meal=завтрак">🌅 завтрак</a>
         <a href="{% url 'plan_create' %}?date={{ selected_date|date:'Y-m-d' }}&amp;meal=Обед">☀️ Обед</a>
